@@ -1,0 +1,9 @@
+PASS unmodified contract scenario
+CAUGHT §5 tenant isolation: expected (404, 'not_found'), observed (200, None)
+CAUGHT §3/§10/§12 concurrent plan: expected (201, {'plan': {'day': 7, 'slots': 1000, 'upgrades': [{'deployment_id': 'd', 'package': 'pkg', 'version': '999999999.10.0'}]}}), observed (201, {'plan': {'day': 7, 'slots': 1000, 'upgrades': []}})
+CAUGHT §1/§10 plan preserves scan: expected (200, [{'package': 'pkg', 'version': '999999999.9.0'}]), observed (200, [{'package': 'pkg', 'version': '999999999.10.0'}])
+CAUGHT §11 due day boundary: expected (200, {'day': 7, 'open_exposures': 1, 'overdue': 0, 'exploited_open': 0, 'risk': 450}), observed (200, {'day': 7, 'open_exposures': 1, 'overdue': 1, 'exploited_open': 0, 'risk': 2250})
+CAUGHT §4 extra field: expected (422, 'validation_failed'), observed (200, None)
+CAUGHT §9 exposure closes: expected (200, {'exposures': [], 'has_more': False}), observed (200, {'exposures': [{'advisory_id': 'A'}], 'has_more': False})
+CAUGHT §13 restored replay: expected (201, {'plan': {'day': 7, 'slots': 1000, 'upgrades': [{'deployment_id': 'd', 'package': 'pkg', 'version': '999999999.10.0'}]}}), observed (409, {'error': {'code': 'stale_time'}})
+PASS seeded=7 caught_by_breaker=7 equivalent=0 uncaught=0
