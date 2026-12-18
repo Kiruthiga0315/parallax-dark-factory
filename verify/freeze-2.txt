@@ -15,3 +15,4 @@ Coverage:
 Recorded Clarifications / Assumptions:
 - GET /dashboard browser assertions run via Playwright when available in the runner environment, with HTTP/HTML self-contained & data-testid checks always enforced.
 - In t_differential, plan upgrades are not automatically rescanned unless a subsequent scan op runs, matching Rule 1 (plan changes nothing a deployment runs).
+- Amendment (Versions -> heron, prior suite eb72ed8ba02e38b0fdbced0b3947e93c8a1d37e8): Fixed capturing-group numbering in HR regex by using non-capturing NN inside the release group so m[3]/m[4] index suffix kind and number rather than release components.

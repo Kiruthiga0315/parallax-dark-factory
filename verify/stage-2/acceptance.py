@@ -2,9 +2,9 @@
 import concurrent.futures as cf,functools as ft,json,os,random,re,time
 import urllib.error as ue,urllib.request as ur
 
-N=r"(0|[1-9][0-9]{0,8})"; NR=re.compile(f"^{N}$"); PR=re.compile(f"^{N}\\.{N}\\.{N}$")
+N=r"(0|[1-9][0-9]{0,8})"; NN=r"(?:0|[1-9][0-9]{0,8})"; NR=re.compile(f"^{N}$"); PR=re.compile(f"^{N}\\.{N}\\.{N}$")
 WR=re.compile(f"^{N}\\.{N}\\.{N}(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?(?:\\+([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$")
-HR=re.compile(f"^(?:{N}!)?({N}(?:\\.{N}){{0,4}})(?:(a|b|rc|\\.post|\\.dev){N})?$")
+HR=re.compile(f"^(?:{N}!)?({NN}(?:\\.{NN}){{0,4}})(?:(a|b|rc|\\.post|\\.dev){N})?$")
 CR=re.compile(f"^(?:{N}:)?([0-9][0-9A-Za-z.+~]*)(?:-([0-9A-Za-z.+~]+))?$")
 ECOS=("plain","wren","heron","crane")
 VF,UA,FB,NF,AR,AP,AY,UR,ST,IKR=("validation_failed","unauthenticated","forbidden","not_found","already_released","already_planned","already_yanked","unknown_release","stale_time","idempotency_key_reuse")
