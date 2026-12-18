@@ -17,3 +17,6 @@ Coverage:
 Recorded Clarifications / Assumptions:
 - POST /tokens accepts `day`, `token`, and either `role` ("feed" or "scanner") or `team_id` (not both); response does not echo `token`.
 - Continuing exposure across rescans (where new version remains inside advisory ranges) updates `version` while preserving `opened_day` and `fix_by`.
+
+Amendment (2026-12-18T13:21:00+05:30):
+- Compacted `verify/stage-1/acceptance.py` formatting/identifiers to fit under the runner's 16,384-byte limit while preserving all clause checks, ReferenceModel, differential test, and concurrency test.
