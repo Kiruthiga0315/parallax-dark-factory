@@ -46,10 +46,11 @@ def choose_version(versions, current, intervals):
 def upgrades(db, day, slots):
     if not slots:
         return []
-    eligible = [
-        row["id"] for row in db.execute("SELECT id, windows FROM deployments")
-        if day % 7 in json.loads(row["windows"])
-    ]
+    eligible = {
+        deployment: criticality
+        for deployment, criticality, windows in db.execute("SELECT id, criticality, windows FROM deployments")
+        if day % 7 in json.loads(windows)
+    }
     if not eligible:
         return []
     versions = {}
@@ -65,25 +66,30 @@ def upgrades(db, day, slots):
     possible = {}
     by_package = {}
     positions = ",".join("?" for _ in eligible)
-    rows = db.execute(f"""
-        SELECT e.deployment, e.advisory, e.fix_by, i.version, d.criticality
-        FROM exposures e
-        JOIN deployments d ON d.id = e.deployment
-        JOIN advisories a ON a.id = e.advisory
-        JOIN installed i ON i.deployment = e.deployment AND i.package = a.package
-        WHERE e.deployment IN ({positions})
-    """, eligible)
-    for deployment, advisory, due, current, criticality in rows:
+    deployment_ids = tuple(eligible)
+    installed = {
+        (deployment, package): version
+        for deployment, package, version in db.execute(
+            f"SELECT deployment, package, version FROM installed WHERE deployment IN ({positions})",
+            deployment_ids,
+        )
+    }
+    rows = db.execute(
+        f"SELECT deployment, advisory, fix_by FROM exposures WHERE deployment IN ({positions})",
+        deployment_ids,
+    )
+    for deployment, advisory, due in rows:
         package, intervals, severity, exploited = advisories[advisory]
+        group = (deployment, package)
+        current = installed[group]
         option = (advisory, current)
         if option not in possible:
             possible[option] = choose_version(versions[package], range_values(current), intervals)
         version = possible[option]
         if version is None:
             continue
-        weight = criticality * severity * (10 if exploited else 1) * (5 if day > int(due) else 1)
+        weight = eligible[deployment] * severity * (10 if exploited else 1) * (5 if day > int(due) else 1)
         rank = (-weight, deployment, advisory)
-        group = (deployment, package)
         if group not in by_package or rank < by_package[group][0]:
             by_package[group] = (rank, version)
     ranked = sorted(by_package.items(), key=lambda entry: entry[1][0])
