@@ -1,0 +1,30 @@
+{
+  "track": "exposure",
+  "mode": "isolated",
+  "claimed_stage": "1",
+  "highest_contiguous": 1,
+  "stages": {
+    "1": "pass"
+  },
+  "checks": {
+    "1": {
+      "collected": 8,
+      "passed": 8,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "deselected": 0,
+      "xfailed": 0,
+      "leaks": 0,
+      "fabrications": 0,
+      "economy": null,
+      "files": {
+        "stage_1/test_sample.py": {
+          "passed": 8,
+          "total": 8
+        }
+      }
+    }
+  },
+  "accepted_product": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22"
+}
