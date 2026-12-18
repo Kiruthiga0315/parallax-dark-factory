@@ -116,90 +116,86 @@ def base_reset():
   return {"teams": [{"team_id": "t1", "token": "tok-t1"}, {"team_id": "t2", "token": "tok-t2"}], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 3]}, {"deployment_id": "d2", "team_id": "t2", "criticality": 5, "windows": [1, 4]}, {"deployment_id": "d3", "team_id": "t1", "criticality": 1, "windows": [0,1,2,3,4,5,6]}], "feed_token": TF, "scanner_token": TS, "ops_token": TO}
 def do_reset(c, m, p=None):
   p = p or base_reset(); eq(c.req("POST", "/_test/reset", body=p, timeout=10.0)[0], 204, "reset"); m.reset(p)
+def P(c, p, t, k, b): return c.req("POST", p, tok=t, ikey=k, body=b)
+def G(c, p, t): return c.req("GET", p, tok=t)
 
 def t_health_reset(c):
   eq(c.req("GET", "/health")[0], 200, "health"); m = Model(); do_reset(c, m)
-  eq(c.req("POST", "/releases", tok=TF, ikey="r1", body={"package": "libz", "version": "1.0.0", "day": 1})[0], 201, "seed")
+  eq(P(c, "/releases", TF, "r1", {"package": "libz", "version": "1.0.0", "day": 1})[0], 201)
   bads = [b"{bad", {"teams": [], "deployments": [], "feed_token": "", "scanner_token": "s", "ops_token": "o"}, {"teams": [{"team_id": "t1", "token": "x"}], "deployments": [], "feed_token": "x", "scanner_token": "s", "ops_token": "o"}, {"teams": [{"team_id": "t1", "token": "t"}], "deployments": [{"deployment_id": "d1", "team_id": "missing", "criticality": 3, "windows": [0]}], "feed_token": "f", "scanner_token": "s", "ops_token": "o"}, {"teams": [{"team_id": "t1", "token": "t"}], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 6, "windows": [0]}], "feed_token": "f", "scanner_token": "s", "ops_token": "o"}, {"teams": [{"team_id": "t1", "token": "t"}], "deployments": [{"deployment_id": "d1", "team_id": "t1", "criticality": 3, "windows": [0, 0]}], "feed_token": "f", "scanner_token": "s", "ops_token": "o"}, {"teams": [{"team_id": "t1", "token": "t"}], "deployments": [], "feed_token": "f", "scanner_token": "s", "ops_token": "o", "extra": 1}]
   for i, bad in enumerate(bads):
-    err(*c.req("POST", "/_test/reset", raw=bad if isinstance(bad, bytes) else None, body=None if isinstance(bad, bytes) else bad, timeout=10.0), 422, VF, f"bad reset {i}")
-  err(*c.req("POST", "/releases", tok=TF, ikey="r2", body={"package": "libz", "version": "1.0.0", "day": 1}), 409, "already_released", "state kept")
+    err(*c.req("POST", "/_test/reset", raw=bad if isinstance(bad, bytes) else None, body=None if isinstance(bad, bytes) else bad, timeout=10.0), 422, VF, f"rst{i}")
+  err(*P(c, "/releases", TF, "r2", {"package": "libz", "version": "1.0.0", "day": 1}), 409, "already_released")
 
 def t_auth_order(c):
   m = Model(); do_reset(c, m)
-  err(*c.req("GET", "/summary"), 401, UA, "no tok")
-  err(*c.req("GET", "/summary", tok="bad"), 401, UA, "bad tok")
-  err(*c.req("POST", "/deployments/missing/scans", tok="bad", raw=b"{"), 401, UA, "401<404/422")
-  err(*c.req("POST", "/deployments/missing/scans", tok="tok-t1", raw=b"{"), 403, FB, "403<404/422")
-  err(*c.req("GET", "/advisories/missing", tok=TF), 403, FB, "403<404")
-  err(*c.req("POST", "/deployments/missing/scans", tok=TS, ikey="k1", raw=b"{"), 404, NF, "404<422")
-  err(*c.req("GET", "/deployments/d2", tok="tok-t1"), 404, NF, "cross-team dep")
-  err(*c.req("GET", "/exposures?deployment_id=d2", tok="tok-t1"), 404, NF, "cross-team exp")
-  eq(c.req("GET", "/deployments/d1", tok="tok-t1"), (200, {"deployment": m.get_dep("d1")}), "own dep")
+  err(*G(c, "/summary", None), 401, UA); err(*G(c, "/summary", "bad"), 401, UA)
+  err(*c.req("POST", "/deployments/missing/scans", tok="bad", raw=b"{"), 401, UA)
+  err(*c.req("POST", "/deployments/missing/scans", tok="tok-t1", raw=b"{"), 403, FB)
+  err(*G(c, "/advisories/missing", TF), 403, FB)
+  err(*c.req("POST", "/deployments/missing/scans", tok=TS, ikey="k1", raw=b"{"), 404, NF)
+  err(*G(c, "/deployments/d2", "tok-t1"), 404, NF); err(*G(c, "/exposures?deployment_id=d2", "tok-t1"), 404, NF)
+  eq(G(c, "/deployments/d1", "tok-t1"), (200, {"deployment": m.get_dep("d1")}))
 
 def t_validation_stale(c):
   m = Model(); do_reset(c, m)
   for i, v in enumerate(["1.2", "1.2.3.4", "01.0.0", "v1.0.0", "1.0.0-a", "1000000000.0.0", "-1.0.0"]):
-    err(*c.req("POST", "/releases", tok=TF, ikey=f"bv{i}", body={"package": "libz", "version": v, "day": 0}), 422, VF, v)
+    err(*P(c, "/releases", TF, f"bv{i}", {"package": "libz", "version": v, "day": 0}), 422, VF, v)
   for i, p in enumerate(["", "-a", "A", "a_b", "a"*65, "a.b"]):
-    err(*c.req("POST", "/releases", tok=TF, ikey=f"bp{i}", body={"package": p, "version": "1.0.0", "day": 0}), 422, VF, p)
-  err(*c.req("POST", "/releases", tok=TF, ikey="ef", body={"package": "libz", "version": "1.0.0", "day": 0, "x": 1}), 422, VF, "extra")
-  err(*c.req("POST", "/releases", tok=TF, ikey="bl", body={"package": "libz", "version": "1.0.0", "day": True}), 422, VF, "bool day")
-  eq(c.req("POST", "/releases", tok=TF, ikey="r9", body={"package": "libz", "version": "1.9.0", "day": 0})[0], 201)
-  eq(c.req("POST", "/releases", tok=TF, ikey="r10", body={"package": "libz", "version": "1.10.0", "day": 0})[0], 201)
-  err(*c.req("POST", "/advisories", tok=TF, ikey="abr", body={"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.10.0", "fixed": "1.9.0"}], "severity": 50, "likelihood": 1, "day": 0}), 422, VF, "1.10>=1.9")
-  err(*c.req("POST", "/deployments/d1/scans", tok=TS, ikey="sf", body={"day": 100, "packages": [{"package": "libz", "version": "1.0.0"}]}), 409, "unknown_release", "fail d100")
-  eq(c.req("POST", "/releases", tok=TF, ikey="r5", body={"package": "libz", "version": "2.0.0", "day": 5})[0], 201)
-  err(*c.req("POST", "/releases", tok=TF, ikey="r4", body={"package": "libz", "version": "2.1.0", "day": 4}), 409, "stale_time", "d4<5")
+    err(*P(c, "/releases", TF, f"bp{i}", {"package": p, "version": "1.0.0", "day": 0}), 422, VF, p)
+  err(*P(c, "/releases", TF, "ef", {"package": "libz", "version": "1.0.0", "day": 0, "x": 1}), 422, VF)
+  err(*P(c, "/releases", TF, "bl", {"package": "libz", "version": "1.0.0", "day": True}), 422, VF)
+  eq(P(c, "/releases", TF, "r9", {"package": "libz", "version": "1.9.0", "day": 0})[0], 201)
+  eq(P(c, "/releases", TF, "r10", {"package": "libz", "version": "1.10.0", "day": 0})[0], 201)
+  err(*P(c, "/advisories", TF, "abr", {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.10.0", "fixed": "1.9.0"}], "severity": 50, "likelihood": 1, "day": 0}), 422, VF)
+  err(*P(c, "/deployments/d1/scans", TS, "sf", {"day": 100, "packages": [{"package": "libz", "version": "1.0.0"}]}), 409, "unknown_release")
+  eq(P(c, "/releases", TF, "r5", {"package": "libz", "version": "2.0.0", "day": 5})[0], 201)
+  err(*P(c, "/releases", TF, "r4", {"package": "libz", "version": "2.1.0", "day": 4}), 409, "stale_time")
 
 def t_tokens_idem(c):
   m = Model(); do_reset(c, m)
-  err(*c.req("POST", "/releases", tok=TF, body={"package": "libz", "version": "1.0.0", "day": 1}), 422, VF, "no ikey")
-  err(*c.req("POST", "/releases", tok=TF, ikey="", body={"package": "libz", "version": "1.0.0", "day": 1}), 422, VF, "empty ikey")
-  err(*c.req("POST", "/releases", tok=TF, ikey="x"*201, body={"package": "libz", "version": "1.0.0", "day": 1}), 422, VF, "long ikey")
-  b1 = {"package": "libz", "version": "1.0.0", "day": 2}; s1, r1 = c.req("POST", "/releases", tok=TF, ikey="k1", body=b1); eq(s1, 201, "rel 1")
-  eq(c.req("POST", "/releases", tok=TF, ikey="k2", body={"package": "libz", "version": "2.0.0", "day": 10})[0], 201)
-  eq(c.req("POST", "/releases", tok=TF, ikey="k1", body=b1), (s1, r1), "replay<stale")
-  err(*c.req("POST", "/releases", tok=TF, ikey="k1", body={"package": "libz", "version": "3.0.0", "day": 10}), 409, "idempotency_key_reuse", "diff body")
-  err(*c.req("POST", "/advisories", tok=TF, ikey="k1", body={"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "2.0.0"}], "severity": 80, "likelihood": 1, "day": 10}), 409, "idempotency_key_reuse", "diff path")
-  sf, bf = c.req("POST", "/releases", tok=TF, ikey="kf", body=b1); err(sf, bf, 409, "already_released", "refusal")
-  eq(c.req("POST", "/releases", tok=TF, ikey="kf", body=b1), (sf, bf), "refusal replay")
-  eq(c.req("POST", "/tokens", tok=TO, ikey="t1", body={"role": "feed", "token": "tok-feed-2", "day": 11}), (200, {"token": {"role": "feed", "day": 11}}), "rot feed")
-  err(*c.req("POST", "/releases", tok=TF, ikey="ko", body={"package": "libz", "version": "3.0.0", "day": 11}), 401, UA, "old tok")
-  err(*c.req("POST", "/tokens", tok=TO, ikey="t2", body={"team_id": "t1", "token": TF, "day": 11}), 409, "token_taken", "reused tok")
-  eq(c.req("POST", "/releases", tok="tok-feed-2", ikey="k1", body=b1), (s1, r1), "ikey kept")
-  err(*c.req("POST", "/tokens", tok=TO, ikey="tb1", body={"role": "feed", "team_id": "t1", "token": "x", "day": 11}), 422, VF, "both")
-  err(*c.req("POST", "/tokens", tok=TO, ikey="tb2", body={"role": "ops", "token": "x", "day": 11}), 422, VF, "ops role")
-  err(*c.req("POST", "/tokens", tok=TO, ikey="tb3", body={"team_id": "none", "token": "x", "day": 11}), 404, NF, "unknown team")
+  for k in [None, "", "x"*201]: err(*P(c, "/releases", TF, k, {"package": "libz", "version": "1.0.0", "day": 1}), 422, VF)
+  b1 = {"package": "libz", "version": "1.0.0", "day": 2}; s1, r1 = P(c, "/releases", TF, "k1", b1); eq(s1, 201)
+  eq(P(c, "/releases", TF, "k2", {"package": "libz", "version": "2.0.0", "day": 10})[0], 201)
+  eq(P(c, "/releases", TF, "k1", b1), (s1, r1), "replay<stale")
+  err(*P(c, "/releases", TF, "k1", {"package": "libz", "version": "3.0.0", "day": 10}), 409, "idempotency_key_reuse")
+  err(*P(c, "/advisories", TF, "k1", {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "2.0.0"}], "severity": 80, "likelihood": 1, "day": 10}), 409, "idempotency_key_reuse")
+  sf, bf = P(c, "/releases", TF, "kf", b1); err(sf, bf, 409, "already_released"); eq(P(c, "/releases", TF, "kf", b1), (sf, bf))
+  eq(P(c, "/tokens", TO, "t1", {"role": "feed", "token": "tok-feed-2", "day": 11}), (200, {"token": {"role": "feed", "day": 11}}))
+  err(*P(c, "/releases", TF, "ko", {"package": "libz", "version": "3.0.0", "day": 11}), 401, UA)
+  err(*P(c, "/tokens", TO, "t2", {"team_id": "t1", "token": TF, "day": 11}), 409, "token_taken")
+  eq(P(c, "/releases", "tok-feed-2", "k1", b1), (s1, r1), "ikey kept")
+  err(*P(c, "/tokens", TO, "tb1", {"role": "feed", "team_id": "t1", "token": "x", "day": 11}), 422, VF)
+  err(*P(c, "/tokens", TO, "tb2", {"role": "ops", "token": "x", "day": 11}), 422, VF)
+  err(*P(c, "/tokens", TO, "tb3", {"team_id": "none", "token": "x", "day": 11}), 404, NF)
 
 def t_flow_export_import(c):
   m = Model(); do_reset(c, m)
   for i, (p, v) in enumerate([("libz", "1.0.0"), ("libz", "1.1.0"), ("libz", "1.2.0"), ("openssl", "3.0.0")]):
-    eq(c.req("POST", "/releases", tok=TF, ikey=f"r{i}", body={"package": p, "version": v, "day": 0})[0], 201); m.add_rel(p, v, 0)
+    eq(P(c, "/releases", TF, f"r{i}", {"package": p, "version": v, "day": 0})[0], 201); m.add_rel(p, v, 0)
   pkgs = [{"package": "openssl", "version": "3.0.0"}, {"package": "libz", "version": "1.0.0"}]
-  s, b = c.req("POST", "/deployments/d1/scans", tok=TS, ikey="s1", body={"day": 1, "packages": pkgs}); m.scan("d1", pkgs, 1)
-  eq((s, b), (200, {"deployment": m.get_dep("d1")}), "scan sorted")
-  eq(c.req("POST", "/advisories", tok=TF, ikey="a1", body={"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.2.0"}], "severity": 90, "likelihood": 500, "day": 2})[0], 201)
+  s, b = P(c, "/deployments/d1/scans", TS, "s1", {"day": 1, "packages": pkgs}); m.scan("d1", pkgs, 1); eq((s, b), (200, {"deployment": m.get_dep("d1")}))
+  eq(P(c, "/advisories", TF, "a1", {"advisory_id": "A1", "package": "libz", "ranges": [{"introduced": "1.0.0", "fixed": "1.2.0"}], "severity": 90, "likelihood": 500, "day": 2})[0], 201)
   m.add_adv("A1", "libz", [{"introduced": "1.0.0", "fixed": "1.2.0"}], 90, 500, 2)
   pkgs2 = [{"package": "libz", "version": "1.1.0"}, {"package": "openssl", "version": "3.0.0"}]
-  eq(c.req("POST", "/deployments/d1/scans", tok=TS, ikey="s2", body={"day": 3, "packages": pkgs2})[0], 200); m.scan("d1", pkgs2, 3)
-  eq(c.req("GET", "/exposures", tok="tok-t1"), (200, m.get_exps(team_id="t1")), "cont exp")
-  eq(c.req("POST", "/deployments/d1/changes", tok=TO, ikey="c1", body={"day": 4, "criticality": 5})[0], 200); m.change("d1", 4, crit=5)
-  eq(c.req("POST", "/advisories/A1/exploited", tok=TF, ikey="e1", body={"day": 5})[0], 200); m.exploited("A1", 5)
-  eq(c.req("GET", "/summary", tok=TO), (200, m.summary()), "sum d5")
-  s, b = c.req("POST", "/plans", tok=TO, ikey="p10", body={"day": 10, "slots": 5}); eq(s, 201, "plan d10")
+  eq(P(c, "/deployments/d1/scans", TS, "s2", {"day": 3, "packages": pkgs2})[0], 200); m.scan("d1", pkgs2, 3)
+  eq(G(c, "/exposures", "tok-t1"), (200, m.get_exps(team_id="t1")), "cont exp")
+  eq(P(c, "/deployments/d1/changes", TO, "c1", {"day": 4, "criticality": 5})[0], 200); m.change("d1", 4, crit=5)
+  eq(P(c, "/advisories/A1/exploited", TF, "e1", {"day": 5})[0], 200); m.exploited("A1", 5)
+  eq(G(c, "/summary", TO), (200, m.summary()), "sum d5")
+  s, b = P(c, "/plans", TO, "p10", {"day": 10, "slots": 5}); eq(s, 201)
   upgs = b["plan"]["upgrades"]; e = m.validate_plan(10, 5, upgs)
   if e: raise AssertionError(e)
-  m.plans[10] = b["plan"]; eq(upgs, [{"deployment_id": "d1", "package": "libz", "version": "1.2.0"}], "plan upg")
-  err(*c.req("POST", "/plans", tok=TO, ikey="p10d", body={"day": 10, "slots": 5}), 409, "already_planned", "dup plan")
-  eq(c.req("GET", "/summary", tok=TO), (200, m.summary()), "sum d10")
-  s, exp_doc = c.req("GET", "/_test/export", tok=TO, timeout=10.0); eq(s, 200, "export")
+  m.plans[10] = b["plan"]; eq(upgs, [{"deployment_id": "d1", "package": "libz", "version": "1.2.0"}])
+  err(*P(c, "/plans", TO, "p10d", {"day": 10, "slots": 5}), 409, "already_planned")
+  eq(G(c, "/summary", TO), (200, m.summary()), "sum d10")
+  s, exp_doc = c.req("GET", "/_test/export", tok=TO, timeout=10.0); eq(s, 200)
   do_reset(c, Model())
-  err(*c.req("POST", "/_test/import", body={"bad": 1}, timeout=10.0), 422, VF, "bad import")
-  eq(c.req("GET", "/summary", tok=TO)[1]["open_exposures"], 0, "unchanged")
-  eq(c.req("POST", "/_test/import", body=exp_doc, timeout=10.0)[0], 204, "import")
-  eq(c.req("GET", "/summary", tok=TO), (200, m.summary()), "restored sum")
-  eq(c.req("POST", "/plans", tok=TO, ikey="p10", body={"day": 10, "slots": 5})[1]["plan"]["upgrades"], upgs, "restored ikey")
+  err(*c.req("POST", "/_test/import", body={"bad": 1}, timeout=10.0), 422, VF)
+  eq(G(c, "/summary", TO)[1]["open_exposures"], 0)
+  eq(c.req("POST", "/_test/import", body=exp_doc, timeout=10.0)[0], 204)
+  eq(G(c, "/summary", TO), (200, m.summary()), "restored sum")
+  eq(P(c, "/plans", TO, "p10", {"day": 10, "slots": 5})[1]["plan"]["upgrades"], upgs)
 
 def t_differential(c, seed=20261218, steps=120):
   rng, m = random.Random(seed), Model()
@@ -213,62 +209,56 @@ def t_differential(c, seed=20261218, steps=120):
     op = rng.choices(["rel", "adv", "exp", "scan", "chg", "plan", "exps", "sum"], [20, 15, 8, 25, 8, 12, 6, 6])[0]
     kc += 1; ik = f"d-{seed}-{kc}"
     if op == "rel":
-      p, v = rng.choice(pkgs), rng.choice(vers)
-      s, b = c.req("POST", "/releases", tok=m.ft, ikey=ik, body={"package": p, "version": v, "day": day})
-      if (p, v) in m.rels: err(s, b, 409, "already_released", f"st {st}")
-      else: eq(s, 201, f"st {st}"); m.add_rel(p, v, day)
+      p, v = rng.choice(pkgs), rng.choice(vers); s, b = P(c, "/releases", m.ft, ik, {"package": p, "version": v, "day": day})
+      if (p, v) in m.rels: err(s, b, 409, "already_released", f"st{st}")
+      else: eq(s, 201); m.add_rel(p, v, day)
     elif op == "adv":
       adv_i += 1; aid, p = f"A-{adv_i:03d}", rng.choice(pkgs); v1, v2 = sorted(rng.sample(vers, 2), key=pv)
       rs, sev, lik = [{"introduced": v1, "fixed": v2}], rng.choice([20, 50, 75, 95]), rng.randint(0, 1000)
-      eq(c.req("POST", "/advisories", tok=m.ft, ikey=ik, body={"advisory_id": aid, "package": p, "ranges": rs, "severity": sev, "likelihood": lik, "day": day})[0], 201)
-      m.add_adv(aid, p, rs, sev, lik, day)
+      eq(P(c, "/advisories", m.ft, ik, {"advisory_id": aid, "package": p, "ranges": rs, "severity": sev, "likelihood": lik, "day": day})[0], 201); m.add_adv(aid, p, rs, sev, lik, day)
     elif op == "exp" and m.advs:
-      aid = rng.choice(list(m.advs))
-      s, b = c.req("POST", f"/advisories/{aid}/exploited", tok=m.ft, ikey=ik, body={"day": day})
-      if m.advs[aid]["exploited_day"] is not None: err(s, b, 409, "already_exploited", f"st {st}")
-      else: eq(s, 200, f"st {st}"); m.exploited(aid, day)
+      aid = rng.choice(list(m.advs)); s, b = P(c, f"/advisories/{aid}/exploited", m.ft, ik, {"day": day})
+      if m.advs[aid]["exploited_day"] is not None: err(s, b, 409, "already_exploited")
+      else: eq(s, 200); m.exploited(aid, day)
     elif op == "scan":
       did = rng.choice(list(m.deps)); by_p = {}
       for p, v in m.rels: by_p.setdefault(p, []).append(v)
       if not by_p: continue
       sp = [{"package": p, "version": rng.choice(by_p[p])} for p in rng.sample(list(by_p), rng.randint(0, len(by_p)))]
-      s, b = c.req("POST", f"/deployments/{did}/scans", tok=m.st, ikey=ik, body={"day": day, "packages": sp})
-      m.scan(did, sp, day); eq((s, b), (200, {"deployment": m.get_dep(did)}), f"st {st}")
+      s, b = P(c, f"/deployments/{did}/scans", m.st, ik, {"day": day, "packages": sp}); m.scan(did, sp, day); eq((s, b), (200, {"deployment": m.get_dep(did)}))
     elif op == "chg":
       did = rng.choice(list(m.deps)); cr, wi = rng.randint(1, 5), sorted(rng.sample(range(7), rng.randint(1, 4)))
-      eq(c.req("POST", f"/deployments/{did}/changes", tok=m.ot, ikey=ik, body={"day": day, "criticality": cr, "windows": wi})[0], 200)
-      m.change(did, day, cr, wi)
+      eq(P(c, f"/deployments/{did}/changes", m.ot, ik, {"day": day, "criticality": cr, "windows": wi})[0], 200); m.change(did, day, cr, wi)
     elif op == "plan":
-      sl = rng.randint(0, 4); s, b = c.req("POST", "/plans", tok=m.ot, ikey=ik, body={"day": day, "slots": sl})
-      if day in m.plans: err(s, b, 409, "already_planned", f"st {st}")
+      sl = rng.randint(0, 4); s, b = P(c, "/plans", m.ot, ik, {"day": day, "slots": sl})
+      if day in m.plans: err(s, b, 409, "already_planned")
       else:
-        eq(s, 201, f"st {st}"); upgs = b["plan"]["upgrades"]; e = m.validate_plan(day, sl, upgs)
-        if e: raise AssertionError(f"st {st}: {e}")
+        eq(s, 201); upgs = b["plan"]["upgrades"]; e = m.validate_plan(day, sl, upgs)
+        if e: raise AssertionError(f"st{st}: {e}")
         m.plans[day] = b["plan"]; by_d = {}
         for u in upgs: by_d.setdefault(u["deployment_id"], {})[u["package"]] = u["version"]
         for did, upd in by_d.items():
           kc += 1; cur = dict(m.deps[did]["packages"]); cur.update(upd)
           sp = [{"package": p, "version": v} for p, v in cur.items()]
-          eq(c.req("POST", f"/deployments/{did}/scans", tok=m.st, ikey=f"d-{seed}-{kc}", body={"day": day, "packages": sp})[0], 200)
-          m.scan(did, sp, day)
+          eq(P(c, f"/deployments/{did}/scans", m.st, f"d-{seed}-{kc}", {"day": day, "packages": sp})[0], 200); m.scan(did, sp, day)
     elif op == "exps":
       col, after = [], None
       while True:
         qs = "limit=3" + (f"&after={urllib.parse.quote(after, safe='')}" if after else "")
-        s, b = c.req("GET", f"/exposures?{qs}", tok=m.ot); eq(s, 200, f"st {st}"); col.extend(b["exposures"])
+        s, b = G(c, f"/exposures?{qs}", m.ot); eq(s, 200); col.extend(b["exposures"])
         if not b["has_more"]: break
         last = b["exposures"][-1]; after = f"{last['deployment_id']}/{last['advisory_id']}"
-      eq(col, m.get_exps(limit=500)["exposures"], f"st {st}")
-    elif op == "sum": eq(c.req("GET", "/summary", tok=m.ot), (200, m.summary()), f"st {st}")
-  eq(c.req("GET", "/summary", tok=m.ot), (200, m.summary()), "final diff sum")
+      eq(col, m.get_exps(limit=500)["exposures"], f"st{st}")
+    elif op == "sum": eq(G(c, "/summary", m.ot), (200, m.summary()), f"st{st}")
+  eq(G(c, "/summary", m.ot), (200, m.summary()), "final diff")
 
 def t_concurrency(c):
   do_reset(c, Model())
   with cf.ThreadPoolExecutor(max_workers=25) as pool:
-    res = list(pool.map(lambda i: c.req("POST", "/releases", tok=TF, ikey=f"c{i}", body={"package": f"pkg-{i%5}", "version": f"1.{i}.0", "day": 1})[0], range(50)))
-  if any(s != 201 for s in res): raise AssertionError(f"conc rel: {res}")
+    res = list(pool.map(lambda i: P(c, "/releases", TF, f"c{i}", {"package": f"pkg-{i%5}", "version": f"1.{i}.0", "day": 1})[0], range(50)))
+  if any(s != 201 for s in res): raise AssertionError(f"conc: {res}")
   with cf.ThreadPoolExecutor(max_workers=20) as pool:
-    res2 = list(pool.map(lambda _: c.req("POST", "/releases", tok=TF, ikey="cdup", body={"package": "pkg-0", "version": "9.0.0", "day": 2})[0], range(20)))
+    res2 = list(pool.map(lambda _: P(c, "/releases", TF, "cdup", {"package": "pkg-0", "version": "9.0.0", "day": 2})[0], range(20)))
   if any(s != 201 for s in res2): raise AssertionError(f"conc retry: {res2}")
 
 def main():
