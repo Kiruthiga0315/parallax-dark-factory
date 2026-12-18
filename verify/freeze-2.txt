@@ -1,0 +1,17 @@
+Stage 2 Acceptance Suite Freeze
+Suite path: verify/stage-2/acceptance.py
+Baseline revision: 70b4c634b5b0a6eacbd554200a1fa30fb465fe22
+Frozen at: 2026-12-18T13:38:00+05:30
+
+Coverage:
+- Inherited Stage 1 contract: /health, auth/check order (401/403/404/422/idempotency/409 stale_time), token rotation with idempotency key retention, /_test/export and /_test/import, default ecosystem="plain".
+- Ecosystems & Versions: plain, wren (numeric pre-release > alphanumeric, build metadata ignored), heron (optional epoch!, 1-5 dot components, .dev < a < b < rc < none < .post), crane (optional epoch:, ~ < end-of-run < letters < . < +, optional -revision defaulting to 0), 64-char limit, (ecosystem, package) sorting in GET /deployments/{id}, GET /exposures?ecosystem=.
+- Yanks: POST /yanks (feed), same-version matching returning release version as released, 409 unknown_release / already_yanked, idempotency, excluded from plans, allowed in scans.
+- Freezes: POST /freezes (team own / ops), 404 cross-team/unknown, 422 from<day / until<from, excluded from plans on [from, until].
+- Plans (slot sharing): wren/heron/crane (package, canonical_version) share 1 slot across deployments; plain takes 1 slot per upgrade; Rules 3 & 4 maximal closure invariant.
+- Dashboard: GET /dashboard (200 HTML, no auth, no external http/https URLs, data-testid contract, and headless Playwright assertions when playwright is installed).
+- Differential & Concurrency: ReferenceModel vs Service (seed=20261218, steps=20 across all 4 ecosystems, yanks, freezes, plans) + 50 concurrent wren releases.
+
+Recorded Clarifications / Assumptions:
+- GET /dashboard browser assertions run via Playwright when available in the runner environment, with HTTP/HTML self-contained & data-testid checks always enforced.
+- In t_differential, plan upgrades are not automatically rescanned unless a subsequent scan op runs, matching Rule 1 (plan changes nothing a deployment runs).
