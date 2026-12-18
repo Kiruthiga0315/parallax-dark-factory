@@ -53,6 +53,7 @@ class Model:
   self.day = max(self.day, d)
   if crit is not None: self.deps[did]["c"] = crit
   if wins is not None: self.deps[did]["w"] = list(wins)
+ def add_plan(self, d, plan): self.day = max(self.day, d); self.plans[d] = plan
  def validate_plan(self, d, sl, upgs):
   if len(upgs) > sl: return f"len>{sl}"
   seen = set()
@@ -106,7 +107,7 @@ class Client:
    except Exception: return e.code, b.decode(errors="replace")
 
 def eq(a, b, msg=""):
- if a != b: raise AssertionError(f"{msg}: {b!r} != {a!r}")
+ if a != b: raise AssertionError(f"{msg}: actual={a!r} expected={b!r}")
 def err(s, b, es, ec, msg=""):
  if s != es or not isinstance(b, dict) or not isinstance(b.get("error"), dict) or b["error"].get("code") != ec or not isinstance(b["error"].get("message"), str) or not b["error"]["message"]:
   raise AssertionError(f"{msg}: {es}/{ec} vs {s}/{b!r}")
@@ -176,7 +177,7 @@ def t_flow_export_import(c):
  s,b=P(c,"/plans",TO,"p10",{"day":10,"slots":5}); eq(s,201)
  upgs=b["plan"]["upgrades"]; e=m.validate_plan(10,5,upgs)
  if e: raise AssertionError(e)
- m.plans[10]=b["plan"]; eq(upgs,[{"deployment_id":"d1","package":LZ,"version":"1.2.0"}])
+ m.add_plan(10,b["plan"]); eq(upgs,[{"deployment_id":"d1","package":LZ,"version":"1.2.0"}])
  err(*P(c,"/plans",TO,"p10d",{"day":10,"slots":5}),409,AP); eq(G(c,"/summary",TO),(200,m.sm()))
  s,exp_doc=c.req("GET","/_test/export",tok=TO,timeout=10.0); eq(s,200); do_reset(c,Model())
  err(*c.req("POST","/_test/import",body={"bad":1},timeout=10.0),422,VF); eq(G(c,"/summary",TO)[1]["open_exposures"],0)
@@ -221,7 +222,7 @@ def t_differential(c,seed=20261218,steps=50):
    else:
     eq(s,201); upgs=b["plan"]["upgrades"]; e=m.validate_plan(day,sl,upgs)
     if e: raise AssertionError(f"st{st}: {e}")
-    m.plans[day]=b["plan"]; bd={}
+    m.add_plan(day,b["plan"]); bd={}
     for u in upgs: bd.setdefault(u["deployment_id"],{})[u["package"]]=u["version"]
     for did,upd in bd.items():
      kc+=1; cur=dict(m.deps[did]["p"]); cur.update(upd); sp=[PV(p,v) for p,v in cur.items()]
