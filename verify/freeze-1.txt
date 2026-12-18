@@ -1,0 +1,19 @@
+Stage 1 Acceptance Suite Freeze
+Suite path: verify/stage-1/acceptance.py
+Baseline revision: d8055ef241fadcf981081aa6609b2ca205e4aebc
+Frozen at: 2026-12-18T13:15:00+05:30
+
+Coverage:
+- Section 1 (Scope & Rules 1-5): latest scan truth, exposure range membership, plan window/package/newer-release/slot/one-per-dep-pkg invariants, maximal closure invariant, immutable fix_by.
+- Section 2 (Delivery & Resource/Restart Contract): health check within 60s, up to 50 concurrent requests, state transfer/persistence across reset+import. (Note: container kill/restart is verified by the isolated runner / product review in addition to HTTP export/import.)
+- Section 3 (Days & Versions): monotonic day, 409 stale_time, error responses do not advance day, mod 7 windows, MAJOR.MINOR.PATCH validation & numeric comparison, range bounds, package/id regexes.
+- Section 4 (Runtime Contract & Reset): error envelope, validation order (401 -> 403 -> 404 -> 422 -> idempotency -> 409 stale_time -> 409 state), POST /_test/reset validation & atomicity.
+- Section 5 (Callers & Tokens): Bearer auth, role permissions, 404 for cross-team deployment, POST /tokens rotation, 409 token_taken for previously held tokens, idempotency key retention across rotation.
+- Section 6-8 (Releases, Advisories, Deployments & Scans): 409 already_released/already_exists/already_exploited/unknown_release, sorted packages, continuing exposure preserves opened_day & fix_by, deployment changes affect weights/plans without moving existing fix_by.
+- Section 9-11 (Exposures, Plans, Risk & Summary): fix_by tiers (+7/+30/+90/+180), overdue (day > fix_by), pagination (limit/after/deployment_id), 409 already_planned, exact risk weight formula.
+- Section 12-13 (Retries & State Transfer): Idempotency-Key header validation, replay of 2xx and 4xx before stale_time, 409 idempotency_key_reuse on body/path mismatch, GET /_test/export & POST /_test/import.
+- Section 14 (Differential Testing): ReferenceModel vs Service over seeded random sequence (seed=20261218, steps=120, 4 teams, 10 deployments, 4 packages, 6 versions) checking plan invariants, paginated exposures, and summary risk.
+
+Recorded Clarifications / Assumptions:
+- POST /tokens accepts `day`, `token`, and either `role` ("feed" or "scanner") or `team_id` (not both); response does not echo `token`.
+- Continuing exposure across rescans (where new version remains inside advisory ranges) updates `version` while preserving `opened_day` and `fix_by`.
