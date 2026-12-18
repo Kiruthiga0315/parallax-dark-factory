@@ -1,15 +1,21 @@
-VERDICT: REJECT
+VERDICT: ACCEPT
 
 Product Revision: 70b4c634b5b0a6eacbd554200a1fa30fb465fe22
-Suite Revision: 55f0640b295241700dad50ef6e5c28eb037fbccc
-Suite Source SHA-256: 0f2d950fca6d1b9a760bfd7b02c578bfbf17fc5af529c057ddb0788f1e879c50
+Suite Revision: 32241ad35dd44523b875012f700cfaaa3514ab8d (prior: 55f0640b295241700dad50ef6e5c28eb037fbccc)
+Suite Source SHA-256: 7e9ac5682d05c5f1e035472c388853ea79cba09ca695f055bc827e56049948c2
+
+## Suite Amendment Record
+- **Clause:** §3, §9, §11 (highest accepted `day` rises on `200`/`201` responses, including `POST /plans`)
+- **Discrepancy:** In suite `55f0640b295241700dad50ef6e5c28eb037fbccc`, `Model` recorded accepted plans via `m.plans[day] = b["plan"]` without updating `self.day = max(self.day, day)` in both `t_flow_export_import` and `t_differential`.
+- **Fix:** Added `Model.add_plan(d, plan)` updating `self.day = max(self.day, d)`, applied it in both `t_flow_export_import` and `t_differential`, and updated `eq()` to print `actual=... expected=...`.
+- **Old -> New Suite SHA:** `55f0640b295241700dad50ef6e5c28eb037fbccc` -> `32241ad35dd44523b875012f700cfaaa3514ab8d`
 
 ## Clause Coverage (Stage 1)
-- §1 (Scope & Rules 1-5), §3 (Days & versions), §4 (Runtime contract & check order), §5 (Callers & tokens), §6 (Releases), §7 (Advisories), §8 (Deployments & scans), §9 (Exposures), §10 (Plans), §11 (Risk & summary), §12 (Idempotency), §13 (Export/import), §14 (Differential model vs service), §2 (Concurrency).
+- §1 (Scope & Rules 1-5), §2 (Delivery, 60s health, 50-in-flight concurrency), §3 (Days, stale_time, versions, ranges, names/IDs), §4 (Runtime contract, error envelope, check order, `/_test/reset`), §5 (Callers, Bearer auth, cross-team 404, `POST /tokens` rotation & `token_taken`), §6 (`POST /releases`), §7 (`POST /advisories`, `/exploited`, `GET /advisories/{id}`), §8 (`POST /deployments/{id}/scans`, `GET /deployments/{id}`, `POST /deployments/{id}/changes`), §9 (`GET /exposures`, `fix_by`, `overdue`, pagination), §10 (`POST /plans`, Rules 3 & 4 invariants, `already_planned`), §11 (`GET /summary`, exact risk weights), §12 (`Idempotency-Key` replay, reuse 409, retention across token rotation), §13 (`GET /_test/export`, `POST /_test/import`), §14 (Differential check: Model vs Service, `seed=20261218`, `steps=50`, 4 teams, 10 deployments, 4 packages, 6 versions).
 
 ## Command Run
-`run_revision_check(stage=1, revision="70b4c634b5b0a6eacbd554200a1fa30fb465fe22", suite="55f0640b295241700dad50ef6e5c28eb037fbccc")`
-Exit code: 1
+`run_revision_check(stage=1, revision="70b4c634b5b0a6eacbd554200a1fa30fb465fe22", suite="32241ad35dd44523b875012f700cfaaa3514ab8d")`
+Exit code: 0
 
 ## Observed Output
 ```
@@ -17,19 +23,11 @@ PASS t_health_reset
 PASS t_auth_order
 PASS t_validation_stale
 PASS t_tokens_idem
-Traceback (most recent call last):
-  File "<stdin>", line 259, in <module>
-  File "<stdin>", line 256, in main
-  File "<stdin>", line 180, in t_flow_export_import
-  File "<stdin>", line 109, in eq
-AssertionError: : (200, {'day': 5, 'open_exposures': 1, 'overdue': 0, 'exploited_open': 1, 'risk': 4500}) != (200, {'day': 10, 'exploited_open': 1, 'open_exposures': 1, 'overdue': 1, 'risk': 22500})
+PASS t_flow_export_import
+PASS t_differential
+PASS t_concurrency
+ALL PASS
 ```
 
-## Defect Summary
-- **Violated clauses:** §3 (highest accepted `day` rises with `200`/`201` responses on state-changing requests), §9 (`overdue` uses highest accepted `day > fix_by`), §11 (`GET /summary` returns fleet as of highest accepted `day`).
-- **Expected:** After `POST /plans` with `{"day": 10, "slots": 5}` returns `201`, the highest accepted `day` advances from `5` to `10`. Since `A1` has `fix_by = 9` (`opened_day = 2`, `severity = 90`, `+7`), `10 > 9` makes the exposure overdue (`overdue = 1`) and `risk = 5 * 90 * 10 * 5 = 22500`.
-- **Observed:** `GET /summary` returned `{"day": 5, "open_exposures": 1, "overdue": 0, "exploited_open": 1, "risk": 4500}`, showing `POST /plans` (`201`) did not advance the service's highest accepted `day`.
-- **Note:** `t_differential` and `t_concurrency` were not reached because `t_flow_export_import` aborted on this defect.
-
 ## Replay Script
-- `verify/stage-1/acceptance.py` (commit `55f0640b295241700dad50ef6e5c28eb037fbccc`), function `t_flow_export_import`.
+- `verify/stage-1/acceptance.py` (commit `32241ad35dd44523b875012f700cfaaa3514ab8d`)
