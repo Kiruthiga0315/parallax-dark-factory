@@ -1,0 +1,11 @@
+baseline | shipped exit=0 | PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days / PASS: ungraceful process exit and reopen preserved committed state and retries
+baseline | breaker exit=0 | 
+§10 leave slots empty | shipped exit=1 | AssertionError
+§10 leave slots empty | breaker exit=1 | AssertionError: §3/§10/§12 concurrent plan: expected (201, {'plan': {'day': 7, 'slots': 1000, 'upgrades': [{'deployment_id': 'd', 'package': 'pkg', 'version': '999999999.10.0'}]}}), observed (201, {'plan': {'day': 7, 'slots': 1000, 'upgrades': []}})
+§11 mark due day overdue | shipped exit=1 | AssertionError
+§11 mark due day overdue | breaker exit=1 | AssertionError: §11 due day boundary: expected (200, {'day': 7, 'open_exposures': 1, 'overdue': 0, 'exploited_open': 0, 'risk': 450}), observed (200, {'day': 7, 'exploited_open': 0, 'open_exposures': 1, 'overdue': 1, 'risk': 2250})
+§4 permit extra fields | shipped exit=0 | PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days / PASS: ungraceful process exit and reopen preserved committed state and retries
+§4 permit extra fields | breaker exit=1 | AssertionError: §4 extra field: expected (422, 'validation_failed'), observed (200, None)
+§9 retain closed exposures | shipped exit=1 | AssertionError
+§9 retain closed exposures | breaker exit=1 | AssertionError: §9 exposure reopens: expected (200, [9]), observed (200, [0])
+source seeded=4 shipped=3 breaker=4 equivalent=0 uncaught=0

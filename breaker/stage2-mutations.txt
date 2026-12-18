@@ -1,0 +1,11 @@
+baseline | shipped exit=0 | PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days / PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer / PASS: ungraceful process exit and reopen preserved committed state and retries / PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+baseline | breaker exit=0 | PASS Stage 2 version aliases, ecosystem identity, yanks, freezes, shared slots
+Versions: treat Wren build metadata as significant | shipped exit=1 | AssertionError: ('/releases', 409, 201, {'release': {'day': 0, 'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0+build.007'}})
+Versions: treat Wren build metadata as significant | breaker exit=1 | AssertionError: Versions release w-alias: expected (409, 'already_released'), observed (201, None)
+Freezes: exclude the end boundary | shipped exit=1 | AssertionError: {'plan': {'day': 1, 'slots': 1, 'upgrades': [{'deployment_id': 'e', 'ecosystem': 'heron', 'package': 'lib', 'version': '2.1'}, {'deployment_id': 'f', 'ecosystem': 'heron', 'package': 'lib', 'version': '2.1'}]}}
+Freezes: exclude the end boundary | breaker exit=1 | AssertionError: Freezes inclusive endpoint: expected False, observed True
+Yanks: allow yanked targets | shipped exit=1 | AssertionError: {'plan': {'day': 0, 'slots': 1, 'upgrades': [{'deployment_id': 'd', 'ecosystem': 'heron', 'package': 'lib', 'version': '2.0'}, {'deployment_id': 'f', 'ecosystem': 'heron', 'package': 'lib', 'version': '2.0'}]}}
+Yanks: allow yanked targets | breaker exit=1 | AssertionError: Yanks exclude target: expected {'1.1.post1'}, observed {'1.1'}
+Plans: charge a slot per deployment | shipped exit=1 | AssertionError: {'plan': {'day': 0, 'slots': 1, 'upgrades': [{'deployment_id': 'd', 'ecosystem': 'heron', 'package': 'lib', 'version': '2.1'}]}}
+Plans: charge a slot per deployment | breaker exit=1 | AssertionError: Plans share slot: expected ['d1', 'd2'], observed ['d1']
+source seeded=4 shipped=4 breaker=4 equivalent=0 uncaught=0
