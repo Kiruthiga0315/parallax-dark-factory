@@ -174,8 +174,7 @@ def t_dashboard(c):
  except ImportError: return
  m=Model(); do_reset(c,m); eq(rel(c,LZ,"1.0",0,"dr",e="heron")[0],201); eq(adv(c,"Ad",LZ,RG("1.0","2.0"),90,1,0,"da",e="heron")[0],201); eq(scn(c,"d1",[PV(LZ,"1.0","heron")],1,"ds")[0],200)
  with sync_playwright() as pw:
-  try: br=pw.chromium.launch(args=["--no-sandbox","--disable-dev-shm-usage","--disable-gpu"]); pg=br.new_page()
-  except Exception as ex: print("SKIP_PW_ENV",type(ex).__name__); return
+  br=pw.chromium.launch(args=["--no-sandbox","--no-zygote","--single-process","--disable-dev-shm-usage","--disable-gpu"]); pg=br.new_page()
   pg.goto(f"{c.b}/dashboard"); t=pg.get_by_test_id
   assert not t("summary-day").is_visible()
   t("dashboard-token").fill("bad"); t("dashboard-open").click(); t("dashboard-error").wait_for()
