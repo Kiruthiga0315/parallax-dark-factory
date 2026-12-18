@@ -1,0 +1,78 @@
+{
+  "room_id": "da58fe5d-83e1-436b-be8a-0d16a01d1fcb",
+  "export_sha256": "a1406279747a2fa924d58574f50104402d577118844ffdc5c4e2886403401071",
+  "delivery_seconds": 1424.584469,
+  "delivery_start": "61a2102d-b57e-4f15-bcc6-9c985fabf6bd",
+  "delivery_finish": "c6fd11e3-a663-4e9c-9daa-82739811ad64",
+  "seat_activity_seconds": 3107.035797,
+  "duplicate_event_ids": [],
+  "stage_times": {
+    "1": {
+      "seconds": 1424.584469,
+      "event_ids": {
+        "start": "61a2102d-b57e-4f15-bcc6-9c985fabf6bd",
+        "finish": "c6fd11e3-a663-4e9c-9daa-82739811ad64"
+      }
+    }
+  },
+  "senders": [
+    {
+      "name": "PARALLAX R3 customer",
+      "kind": "Agent",
+      "id": "275372fe-e8f9-4f1b-8185-b298c4474e2f",
+      "text_messages": 4,
+      "tool_calls": 49
+    },
+    {
+      "name": "PARALLAX R3 foreman",
+      "kind": "Agent",
+      "id": "5cba3e72-52b3-4132-b833-64fd372aa473",
+      "text_messages": 28,
+      "tool_calls": 96
+    },
+    {
+      "name": "PARALLAX R3 verifier",
+      "kind": "Agent",
+      "id": "b9ead6c1-aaf2-408c-bba8-64368ec9c94e",
+      "text_messages": 12,
+      "tool_calls": 161
+    },
+    {
+      "name": "PARALLAX R3 builder",
+      "kind": "Agent",
+      "id": "be0eae18-d31a-4249-af78-6d8769aff485",
+      "text_messages": 4,
+      "tool_calls": 127
+    },
+    {
+      "name": "PARALLAX R3 breaker",
+      "kind": "Agent",
+      "id": "d6402cec-c21a-4eb5-bc5d-1e650f2272f3",
+      "text_messages": 4,
+      "tool_calls": 65
+    },
+    {
+      "name": "Kiruthiga B",
+      "kind": "User",
+      "id": "e8a2ac28-b2f7-4272-82a0-f9afd097a814",
+      "text_messages": 1,
+      "tool_calls": 0
+    }
+  ],
+  "usage": [
+    {
+      "model": "gpt-6.2-sol",
+      "tokens": {
+        "input": 387356,
+        "output": 89041,
+        "cache_read": 19869679,
+        "cache_write": 0
+      },
+      "session_count": 4,
+      "usage_source": "usage.json",
+      "list_price_equivalent_usd": "3.6520899"
+    }
+  ],
+  "actual_cash_spend_usd": null,
+  "note": "null is UNKNOWN. Official usage may omit runtimes and does not establish cash spend."
+}

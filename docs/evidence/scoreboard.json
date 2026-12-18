@@ -1,0 +1,75 @@
+{
+  "stages": {
+    "1": {
+      "total": 4,
+      "caught_shipped": 0,
+      "caught_band": 4,
+      "caught_both": 0,
+      "caught_unique": 4,
+      "shipped_evaluation_missing": 4,
+      "band_evaluation_missing": 0
+    }
+  },
+  "trace": [
+    {
+      "stage": 1,
+      "clause": "S1-008",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-008-source-seed",
+      "description": "\u00a710 leave slots empty",
+      "checks": [
+        "S1-008-breaker-mutation"
+      ],
+      "shipped": null,
+      "builder": true,
+      "band": true,
+      "source": "docs/evidence/seeds.json"
+    },
+    {
+      "stage": 1,
+      "clause": "S1-054",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-054-source-seed",
+      "description": "\u00a711 mark due day overdue",
+      "checks": [
+        "S1-054-breaker-mutation"
+      ],
+      "shipped": null,
+      "builder": true,
+      "band": true,
+      "source": "docs/evidence/seeds.json"
+    },
+    {
+      "stage": 1,
+      "clause": "S1-029",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-029-source-seed",
+      "description": "\u00a74 permit extra fields",
+      "checks": [
+        "S1-029-breaker-mutation"
+      ],
+      "shipped": null,
+      "builder": false,
+      "band": true,
+      "source": "docs/evidence/seeds.json"
+    },
+    {
+      "stage": 1,
+      "clause": "S1-052",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-052-source-seed",
+      "description": "\u00a79 retain closed exposures",
+      "checks": [
+        "S1-052-breaker-mutation"
+      ],
+      "shipped": null,
+      "builder": true,
+      "band": true,
+      "source": "docs/evidence/seeds.json"
+    }
+  ]
+}

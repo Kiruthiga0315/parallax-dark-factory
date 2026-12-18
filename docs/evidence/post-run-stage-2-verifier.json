@@ -1,0 +1,9 @@
+{
+  "stage": 2,
+  "revision": "19951d259bb0c879d5e63319d4e837f09150d1c3",
+  "source_sha256": "c5c9642c3c85814c5fa7309f0a53bca62973926d7280d7076733959daa68c3dd",
+  "exit_code": 1,
+  "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 235, in <module>\n  File \"<stdin>\", line 232, in main\n  File \"<stdin>\", line 184, in t_dashboard\n  File \"<stdin>\", line 119, in eq\nAssertionError: : actual=5 expected=0\nPASS t_s1_inherited\nPASS t_ecosystems_versions\nPASS t_yanks_freezes_slots\n",
+  "output_truncated": false,
+  "suite": "c5a70cd08ebf952d588d8dd34474b5ac4145191e"
+}

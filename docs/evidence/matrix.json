@@ -1,0 +1,1001 @@
+{
+  "clauses": [
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-001",
+        "location": "Introduction",
+        "intent": "Use the supplied requirements and exclude existing product source, schemas and API docs",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-002",
+        "location": "\u00a71 scope",
+        "intent": "Deliver the tracking and planning HTTP API. Fleet execution, scanning, exploit detection and notifications are outside service scope",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-003",
+        "location": "\u00a71 rule 1",
+        "intent": "Only the latest scan determines installed software",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-004",
+        "location": "\u00a71 rule 2",
+        "intent": "Exposure holds exactly when the deployed package version is in an advisory range",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-005",
+        "location": "\u00a71 rule 3",
+        "intent": "Each upgrade respects the deployment window",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-006",
+        "location": "\u00a71 rule 3",
+        "intent": "Upgrades target installed packages and strictly newer released versions",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-007",
+        "location": "\u00a71 rule 3",
+        "intent": "At most slots upgrades and one per deployment and package",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-008",
+        "location": "\u00a71 rule 4",
+        "intent": "A plan below capacity leaves no admissible exposure-closing upgrade"
+      },
+      "checks": [
+        "S1-008-breaker-mutation"
+      ],
+      "band_coverage": true,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-009",
+        "location": "\u00a71 rule 5",
+        "intent": "Fix-by is fixed at exposure opening",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-010",
+        "location": "\u00a71 closing paragraph",
+        "intent": "Days are integer with exact arithmetic. Referenced teams and deployments already exist",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-011",
+        "location": "\u00a71 rules preamble",
+        "intent": "Preserve invariants under concurrency and retries",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-012",
+        "location": "\u00a72 delivery",
+        "intent": "Supply service, Dockerfile and RUN.md with unattended build/start",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-013",
+        "location": "\u00a72 invocation",
+        "intent": "Serve HTTP on mapped supplied PORT",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-014",
+        "location": "\u00a72 resource table",
+        "intent": "Meet 2 vCPU and 3 GiB limits and first health response within 60 seconds",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-015",
+        "location": "\u00a72 resource table",
+        "intent": "Support 50 in-flight requests",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-016",
+        "location": "\u00a72 resource table",
+        "intent": "Support 20 teams, 300 deployments, 100 packages, 3,000 releases, 600 advisories, 30 packages per deployment and 180 days",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-017",
+        "location": "\u00a72 resource table",
+        "intent": "One second per request, with 10 seconds for reset and import",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-018",
+        "location": "\u00a72 resource table",
+        "intent": "Build network available and outbound runtime network absent",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-019",
+        "location": "\u00a72 persistence",
+        "intent": "Preserve disk state and acknowledged responses after abrupt restart",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-020",
+        "location": "\u00a73 Days",
+        "intent": "Mutations use the supplied nonnegative integer day and never the clock",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-021",
+        "location": "\u00a73 Days",
+        "intent": "Older day gives 409 stale_time without changes",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-022",
+        "location": "\u00a73 Days",
+        "intent": "Only 200 or 201 advances current day",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-023",
+        "location": "\u00a73 Days",
+        "intent": "Deployment windows take day modulo seven",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-024",
+        "location": "\u00a73 Versions",
+        "intent": "Three numeric components, at most nine digits each, no leading zeros, numeric comparison and 422 for invalid versions",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-025",
+        "location": "\u00a73 Ranges",
+        "intent": "Nullable bounds, inclusive introduced, exclusive fixed, strict bound order",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-026",
+        "location": "\u00a73 Names",
+        "intent": "Enforce package and ID patterns and characterwise sorting",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-027",
+        "location": "\u00a74 health",
+        "intent": "GET health gives 200 when ready",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-028",
+        "location": "\u00a74 errors",
+        "intent": "Match envelope and specified status/code. Unknown path IDs give 404",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-029",
+        "location": "\u00a74 errors",
+        "intent": "Reject malformed, missing, wrong-type, out-of-range and unknown fields including nested objects"
+      },
+      "checks": [
+        "S1-029-breaker-mutation"
+      ],
+      "band_coverage": true,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-030",
+        "location": "\u00a74 precedence",
+        "intent": "Check token, permission, path IDs, body, repeated key, stale day then required state",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-031",
+        "location": "\u00a74 reset",
+        "intent": "Replace all state on valid reset with 204. Invalid reset leaves state intact",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-032",
+        "location": "\u00a74 reset",
+        "intent": "Enforce reset shape, unique nonempty IDs/tokens, criticality 1\u20135, distinct nonempty windows 0\u20136 and valid team links",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-033",
+        "location": "\u00a74 reset",
+        "intent": "Reset day to zero and clear releases, advisories, scans and plans",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-034",
+        "location": "\u00a75 auth",
+        "intent": "Require bearer except health and test endpoints. Unknown or missing gives 401, known unauthorized gives 403",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-035",
+        "location": "\u00a75 callers table",
+        "intent": "Enforce feed, scanner, team and ops endpoint permissions",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-036",
+        "location": "\u00a75 team isolation",
+        "intent": "Return 404 for another team's deployment",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-037",
+        "location": "\u00a75 token request",
+        "intent": "Ops rotation targets exactly one team or supported feed/scanner role. Invalid input gives 422 and unknown team gives 404",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-038",
+        "location": "\u00a75 token history",
+        "intent": "Reject any current or historical token with 409 token_taken",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-039",
+        "location": "\u00a75 token result",
+        "intent": "Old token becomes unknown, new token retains role, 200 response omits secret",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-040",
+        "location": "\u00a76 releases",
+        "intent": "Feed publishes package/version/day with 201 response, first release establishes package",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-041",
+        "location": "\u00a76 duplicates",
+        "intent": "Duplicate release gives 409 already_released",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-042",
+        "location": "\u00a77 publish",
+        "intent": "Enforce 1\u201310 ranges, severity 0\u2013100 and likelihood 0\u20131,000, allow unreleased package",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-043",
+        "location": "\u00a77 publish results",
+        "intent": "Duplicate gives 409 already_exists. New advisory returns 201 with published day and null exploited day",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-044",
+        "location": "\u00a77 exploitation",
+        "intent": "Flag records day with 200. Repeat gives 409 already_exploited",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-045",
+        "location": "\u00a77 read",
+        "intent": "Ops can read advisory in specified wrapper",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-046",
+        "location": "\u00a78 scan",
+        "intent": "Replace installed list and allow empty. Return 200 with deployment",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-047",
+        "location": "\u00a78 scan errors",
+        "intent": "Duplicate package gives 422. Unknown release gives 409",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-048",
+        "location": "\u00a78 read",
+        "intent": "Match deployment shape, package sort and null last_scan_day before first scan",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-049",
+        "location": "\u00a78 change",
+        "intent": "Require day and at least one valid criticality or windows field. Return changed deployment with 200",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-050",
+        "location": "\u00a78 change effects",
+        "intent": "Apply new values to records, weights and subsequent plans without moving open deadlines",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-051",
+        "location": "\u00a78 scanner workflow",
+        "intent": "Scans represent first observation of changes from planned or independent upgrades",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-052",
+        "location": "\u00a79 lifecycle",
+        "intent": "Open on publication or scan, close when condition ends, create fresh exposure on re-entry"
+      },
+      "checks": [
+        "S1-052-breaker-mutation"
+      ],
+      "band_coverage": true,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-053",
+        "location": "\u00a79 representation",
+        "intent": "Show running version and specified fields. Calculate deadline with severity bands of 7/30/90/180 days",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-054",
+        "location": "\u00a79 flags",
+        "intent": "Exploited follows advisory flag and overdue compares highest day strictly greater than deadline"
+      },
+      "checks": [
+        "S1-054-breaker-mutation"
+      ],
+      "band_coverage": true,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-055",
+        "location": "\u00a79 listing",
+        "intent": "Open-only, team-scoped or fleet-wide, sorted by deployment then advisory, with has_more",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-056",
+        "location": "\u00a79 filters",
+        "intent": "Scope by deployment with 404 isolation, validate limit 1\u2013500 default 100 and exclusive after cursor syntax",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-057",
+        "location": "\u00a710 plan request",
+        "intent": "Ops creates one plan per day with slots 0\u20131000 and 201 shape. Duplicate day gives 409 already_planned",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-058",
+        "location": "\u00a710 plan effects",
+        "intent": "Evaluate closure against advisory ranges. Plan alone leaves installed version unchanged pending scan",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-059",
+        "location": "\u00a711 weights",
+        "intent": "Multiply day-specific criticality and severity by exploitation and overdue factors",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-060",
+        "location": "\u00a711 summary",
+        "intent": "Ops summary uses highest day and exact open, overdue, exploited and aggregate risk values",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-061",
+        "location": "\u00a711 loss",
+        "intent": "Sum weights over quarter days after plan execution",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-062",
+        "location": "\u00a712 key header",
+        "intent": "All seven listed mutation routes require 1\u2013200 character key. Missing or invalid gives 422",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-063",
+        "location": "\u00a712 caller scope",
+        "intent": "Keys follow caller across token rotation",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-064",
+        "location": "\u00a712 replay",
+        "intent": "Replay same request status and body without mutation, including first refusals",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-065",
+        "location": "\u00a712 conflicts",
+        "intent": "Same key with distinct body or path gives 409 idempotency_key_reuse",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-066",
+        "location": "\u00a712 ordering/durability",
+        "intent": "Recognize replay before stale day even after restart",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-067",
+        "location": "\u00a713 export contents",
+        "intent": "Round trip identity, tokens and all history, including exposure and completed response state",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    },
+    {
+      "stage": 1,
+      "clause": {
+        "stage": 1,
+        "id": "S1-068",
+        "location": "\u00a713 import",
+        "intent": "Restore equivalent behavior with 204. Reject invalid foreign document with 422 without changes",
+        "uncovered_reason": "Clause is in the ledger; an exact machine-readable test join was not established in this matrix."
+      },
+      "checks": [],
+      "band_coverage": false,
+      "shipped_coverage": false
+    }
+  ],
+  "checks": [
+    {
+      "stage": 1,
+      "clause": "S1-008",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-008-breaker-mutation",
+      "origin": "band",
+      "verdict": "breaker-accept"
+    },
+    {
+      "stage": 1,
+      "clause": "S1-054",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-054-breaker-mutation",
+      "origin": "band",
+      "verdict": "breaker-accept"
+    },
+    {
+      "stage": 1,
+      "clause": "S1-029",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-029-breaker-mutation",
+      "origin": "band",
+      "verdict": "breaker-accept"
+    },
+    {
+      "stage": 1,
+      "clause": "S1-052",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-052-breaker-mutation",
+      "origin": "band",
+      "verdict": "breaker-accept"
+    }
+  ],
+  "verdicts": [
+    {
+      "stage": 1,
+      "id": "breaker-accept",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "verdicts/70b4c634b5b0a6eacbd554200a1fa30fb465fe22-breaker.md"
+    }
+  ],
+  "seeds": [
+    {
+      "stage": 1,
+      "clause": "S1-008",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-008-source-seed",
+      "description": "\u00a710 leave slots empty",
+      "checks": [
+        "S1-008-breaker-mutation"
+      ],
+      "shipped": null,
+      "builder": true,
+      "band": true,
+      "source": "docs/evidence/seeds.json"
+    },
+    {
+      "stage": 1,
+      "clause": "S1-054",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-054-source-seed",
+      "description": "\u00a711 mark due day overdue",
+      "checks": [
+        "S1-054-breaker-mutation"
+      ],
+      "shipped": null,
+      "builder": true,
+      "band": true,
+      "source": "docs/evidence/seeds.json"
+    },
+    {
+      "stage": 1,
+      "clause": "S1-029",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-029-source-seed",
+      "description": "\u00a74 permit extra fields",
+      "checks": [
+        "S1-029-breaker-mutation"
+      ],
+      "shipped": null,
+      "builder": false,
+      "band": true,
+      "source": "docs/evidence/seeds.json"
+    },
+    {
+      "stage": 1,
+      "clause": "S1-052",
+      "product_sha": "70b4c634b5b0a6eacbd554200a1fa30fb465fe22",
+      "evidence": "breaker/stage1-mutations.txt",
+      "id": "S1-052-source-seed",
+      "description": "\u00a79 retain closed exposures",
+      "checks": [
+        "S1-052-breaker-mutation"
+      ],
+      "shipped": null,
+      "builder": true,
+      "band": true,
+      "source": "docs/evidence/seeds.json"
+    }
+  ],
+  "missing_joins": []
+}

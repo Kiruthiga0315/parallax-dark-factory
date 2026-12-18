@@ -1,0 +1,57 @@
+{
+  "dispatch": {
+    "id": "61a2102d-b57e-4f15-bcc6-9c985fabf6bd",
+    "time": "2026-12-18T07:39:19.920941Z",
+    "sender": "Kiruthiga B"
+  },
+  "freeze": {
+    "id": "d5ad0b9b-a88b-4414-a51e-4baade93d2d8",
+    "time": "2026-12-18T07:42:08.569117Z",
+    "sender": "PARALLAX R3 verifier"
+  },
+  "assignment": {
+    "id": "7a6bc236-19d2-4a35-8447-f2ee0451dc80",
+    "time": "2026-12-18T07:42:26.913630Z",
+    "sender": "PARALLAX R3 foreman"
+  },
+  "builder_handoff": {
+    "id": "867ff519-d8dd-4476-8b22-df5d26d2ccb8",
+    "time": "2026-12-18T07:49:46.991642Z",
+    "sender": "PARALLAX R3 builder"
+  },
+  "official_claim": {
+    "id": "9e886dbc-5209-4c75-b9ee-80c0c419ecc3",
+    "time": "2026-12-18T07:50:52.877175Z",
+    "sender": "PARALLAX R3 foreman"
+  },
+  "customer_accept": {
+    "id": "4f30514b-a306-4431-935d-a43c76f6524a",
+    "time": "2026-12-18T07:52:50.119859Z",
+    "sender": "PARALLAX R3 customer"
+  },
+  "breaker_accept": {
+    "id": "1cd3c4f6-fc62-4836-938c-210773f6ba42",
+    "time": "2026-12-18T07:53:16.911247Z",
+    "sender": "PARALLAX R3 breaker"
+  },
+  "verifier_reject": {
+    "id": "3ed7cb77-5574-48ac-9bf3-adf8f13043c6",
+    "time": "2026-12-18T08:00:30.245228Z",
+    "sender": "PARALLAX R3 verifier"
+  },
+  "foreman_triage": {
+    "id": "d2af39e4-23b4-4181-b069-72f4b02f02fe",
+    "time": "2026-12-18T08:01:08.405365Z",
+    "sender": "PARALLAX R3 foreman"
+  },
+  "verifier_accept": {
+    "id": "ccbfe698-cfc1-46f1-9ca5-25be6dcc0bb3",
+    "time": "2026-12-18T08:01:55.784309Z",
+    "sender": "PARALLAX R3 verifier"
+  },
+  "foreman_close": {
+    "id": "c6fd11e3-a663-4e9c-9daa-82739811ad64",
+    "time": "2026-12-18T08:03:04.505410Z",
+    "sender": "PARALLAX R3 foreman"
+  }
+}

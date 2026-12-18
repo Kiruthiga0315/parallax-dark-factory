@@ -1,0 +1,15 @@
+{
+  "workspace": "/Users/kiruthiga/.codex/worktrees",
+  "sessions": 4,
+  "models": {
+    "gpt-6.2-sol": {
+      "input": 387356,
+      "cache_write": 0,
+      "cache_read": 19869679,
+      "output": 89041,
+      "first": "2026-12-18T07:39:27.156Z",
+      "last": "2026-12-18T08:31:56.274Z",
+      "sessions": 4
+    }
+  }
+}
