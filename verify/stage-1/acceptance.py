@@ -154,7 +154,7 @@ def t_tokens_idem(c):
  eq(rel(c,LZ,"2.0.0",10,"k2")[0],201); eq(P(c,"/releases",TF,"k1",b1),(s1,r1))
  err(*rel(c,LZ,"3.0.0",10,"k1"),409,IKR)
  err(*P(c,"/advisories",TF,"k1",AD("A1",LZ,RG("1.0.0","2.0.0"),80,1,10)),409,IKR)
- sf,bf=P(c,"/releases",TF,"kf",b1); err(sf,bf,409,AR); eq(P(c,"/releases",TF,"kf",b1),(sf,bf))
+ b2=D(LZ,"1.0.0",10); sf,bf=P(c,"/releases",TF,"kf",b2); err(sf,bf,409,AR); eq(P(c,"/releases",TF,"kf",b2),(sf,bf))
  eq(P(c,"/tokens",TO,"t1",{"role":"feed","token":"tok-feed-2","day":11}),(200,{"token":{"role":"feed","day":11}}))
  err(*rel(c,LZ,"3.0.0",11,"ko"),401,UA); err(*P(c,"/tokens",TO,"t2",{"team_id":"t1","token":TF,"day":11}),409,TT)
  eq(P(c,"/releases","tok-feed-2","k1",b1),(s1,r1))

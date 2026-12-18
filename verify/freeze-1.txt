@@ -20,3 +20,4 @@ Recorded Clarifications / Assumptions:
 
 Amendment (2026-12-18T13:21:00+05:30):
 - Compacted `verify/stage-1/acceptance.py` formatting/identifiers to fit under the runner's 16,384-byte limit while preserving all clause checks, ReferenceModel, differential test, and concurrency test.
+- Clause §4 amendment: in `t_tokens_idem`, `kf` (testing `409 already_released` refusal + idempotent replay) was sending `day=2` after `day=10` had been accepted; per §4 (`stale_time` is checked before the state the request needs), updated `kf` to use `day=10` (`b2`).
