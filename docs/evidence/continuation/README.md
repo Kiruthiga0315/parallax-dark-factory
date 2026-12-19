@@ -13,3 +13,13 @@ All six groups passed against `19951d259bb0c879d5e63319d4e837f09150d1c3` in the 
 The continuation demo starts with the original Stage 1 submission video, then shows the unchanged Stage 2 dashboard on synthetic data and the real continuation dispatch. The two runs retain separate provenance. [Continuation demo](../../media/continuation-demo.mp4)
 
 [Continuation presentation](../../media/continuation-presentation.pdf)
+
+## Reproduce the draft
+
+Clone the draft branch and use the pinned kickoff and Python setup in the [release README](../../../README.md#verify-the-result). From the kickoff checkout, run:
+
+```sh
+python -m harness run --track exposure --repo /absolute/path/to/draft --all --mode isolated
+```
+
+The organizer harness reports the results of its shipped checks for each product folder. The original contest-room manifest in the release README applies to `main`.
