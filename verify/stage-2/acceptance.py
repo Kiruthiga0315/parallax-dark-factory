@@ -170,8 +170,7 @@ def t_dashboard(c):
  s,h=c.req("GET","/dashboard"); eq(s,200)
  req_ids=("dashboard-token","dashboard-open","dashboard-refresh","dashboard-error","summary-day","summary-open-exposures","summary-overdue","summary-exploited-open","summary-risk","exposures-ecosystem","exposures")
  if not isinstance(h,str) or re.search(r"https?://",h) or any(tid not in h for tid in req_ids): raise AssertionError("bad dash")
- try: from playwright.sync_api import sync_playwright
- except ImportError: return
+ from playwright.sync_api import expect, sync_playwright
  m=Model(); do_reset(c,m); eq(rel(c,LZ,"1.0",0,"dr",e="heron")[0],201); eq(adv(c,"Ad",LZ,RG("1.0","2.0"),90,1,0,"da",e="heron")[0],201); eq(scn(c,"d1",[PV(LZ,"1.0","heron")],1,"ds")[0],200)
  with sync_playwright() as pw:
   br=pw.chromium.launch(args=["--no-sandbox","--no-zygote","--single-process","--disable-dev-shm-usage","--disable-gpu"]); pg=br.new_page()
@@ -181,10 +180,15 @@ def t_dashboard(c):
   assert not t("summary-day").is_visible()
   t("dashboard-token").fill(TO); t("dashboard-open").click(); t("summary-day").wait_for()
   eq(t("summary-open-exposures").inner_text().strip(),"1"); eq(t("exposure-d1/Ad-package").inner_text().strip(),"heron libz")
-  t("exposures-ecosystem").select_option("wren"); eq(t("exposures").locator("[data-testid^='exposure-']").count(),0); br.close()
+  rows=t("exposures").locator(":scope > tr")
+  def filter_to(ecosystem,count):
+   t("exposures-ecosystem").select_option(ecosystem)
+   expect(rows).to_have_count(count)
+   expect(t("summary-open-exposures")).to_be_visible()
+  filter_to("wren",0); filter_to("heron",1); br.close()
 
 def t_differential(c,seed=20261218,steps=20):
- rng,m=random.Random(seed),Model(); do_reset(c,m,RST([{"team_id":"t0","token":"tk0"}],[{"deployment_id":f"d{i}","team_id":"t0","criticality":rng.randint(1,5),"windows":[0,1,2,3,4,5,6]} for i in range(4)],"tf","ts","to"))
+ rng,m=random.Random(seed),Model(); do_reset(c,m,RST([{"team_id":"t0","token":"tk0"}],[{"deployment_id":f"d{i}","team_id":"t0","criticality":rng.randint(1,5),"windows":[0,1,2,3,4,5,6]} for i in range(4)]))
  pl={"plain":["0.1.0","1.0.0","2.0.0"],"wren":["1.0.0-a","1.0.0-1","1.0.0"],"heron":["1.0a1","1.0","2.0"],"crane":["1.0~rc1","1.0","1.0+a"]}
  day=ai=kc=0
  for st in range(steps):

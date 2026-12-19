@@ -1,0 +1,8 @@
+{
+  "stage": 2,
+  "revision": "19951d259bb0c879d5e63319d4e837f09150d1c3",
+  "source_sha256": "f3d4bbd9e37724eba288e33397ee1836f08f79780d3c5ac0e7185734490e210d",
+  "exit_code": 0,
+  "output": "PASS t_s1_inherited\nPASS t_ecosystems_versions\nPASS t_yanks_freezes_slots\nPASS t_dashboard\nPASS t_differential\nPASS t_concurrency\nALL STAGE 2 PASS\n",
+  "output_truncated": false
+}
