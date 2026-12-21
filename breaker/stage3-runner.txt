@@ -1,0 +1,17 @@
+Stage 3 scoped candidate checks
+Product ac04ea9a062112e541bddcf078df03a1d7126567
+Tree 8972881e65bdb02b1e4d3a735afa9db6993bb338
+Probe breaker/stage3.py
+Probe SHA-256 98f1c262191e8105b94a0f59976cd4ff6da79329798745d6e88c9ee385e04f63
+
+Both calls used start_candidate_check(stage=3, revision="ac04ea9a062112e541bddcf078df03a1d7126567", source=<contents of breaker/stage3.py>).
+
+check_result(job="78625aacee424844ad41a05623b89758") returned status "failed" before service startup:
+
+> [internal] load metadata for docker.io/library/python:3.12-slim:
+ERROR: failed to build: failed to solve: DeadlineExceeded: context deadline exceeded
+
+The Foreman recovery dispatch and a successful scoped Customer build established that a retry on the same product could run. The retry used the same probe source digest.
+
+check_result(job="5517fd24a3954f00a1c222856f504f53") returned:
+{"stage":3,"revision":"ac04ea9a062112e541bddcf078df03a1d7126567","source_sha256":"98f1c262191e8105b94a0f59976cd4ff6da79329798745d6e88c9ee385e04f63","exit_code":0,"output":"PASS dependency plans with missing, outgoing and incoming constraints\nPASS historical boundaries, ordered same-day writes, exact days, query precedence, concurrency\n","output_truncated":false,"status":"finished"}

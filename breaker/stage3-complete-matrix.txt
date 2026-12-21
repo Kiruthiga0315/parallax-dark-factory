@@ -1,0 +1,356 @@
+Captured genuine Stage 1 export from ac04ea9a062112e541bddcf078df03a1d7126567:stage-1
+Captured genuine Stage 2 export from ac04ea9a062112e541bddcf078df03a1d7126567:stage-2
+Exact revision baseline
+  builder exit=0
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    26 passed in 1.74s
+  verifier exit=0
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS differential_5603
+    PASS differential_11093
+    PASS differential_32801
+    STAGE 3 12 passed, 0 failed, 0 blocked
+  breaker exit=0
+    PASS dependency plans with missing, outgoing and incoming constraints
+    PASS historical boundaries, ordered same-day writes, exact days, query precedence, concurrency
+    PASS interrupted and malformed writes leave state and retry key intact
+  customer-http exit=0
+    PASS S3-002–009 release contract and validation
+    PASS S3-003, S3-010–016 ancestry, diamond, cycle and ecosystem isolation
+    PASS S3-021–032 historical exposure, deployment, filters and risk boundaries
+    PASS S3-011, S3-017–020 joint plan, slot cap, reported application
+  customer-migration exit=0
+    PASS S3-033–038 service export, byte-exact replays, empty migrated dependencies, ecosystem, continuation and historical lower bound
+  customer-regression exit=0
+    PASS S3-001, S3-033: real Stage 1 export, migrated scan, and exact Stage 1 replay
+    PASS S3-001 inherited Ecosystems, Versions, Plans, Yanked releases, Freezes
+  customer-dashboard exit=0
+    PASS dashboard 390px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 768px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 1280px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+S3-017 skip outgoing requirements
+  builder exit=0
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    26 passed in 1.09s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    FAIL joint_plans: AssertionError: S3-017/018 final simultaneous requirements: observed "d2: ('wren', 'lonely') requires ('wren', 'lib') in {'introduced': '1.0.0-1', 'fixed': None} with final inventory {('wren', 'lonely'): '1.0.0', ('plain', 'lib'): '1.10.0'}", expected None
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    FAIL differential_5603: AssertionError: S3-017/018 final simultaneous requirements: observed "d1: ('heron', 'lib') requires ('heron', 'api') in {'introduced': None, 'fixed': '2.0'} with final inventory {('wren', 'lib'): '1.0.0+build', ('wren', 'worker'): '1.0.0+build', ('heron', 'api'): '0!2.0.0', ('heron', 'lib'): '2.0rc1', ('heron', 'worker'): '2.0'}", expected None
+    PASS differential_11093
+    PASS differential_32801
+    STAGE 3 10 passed, 2 failed, 0 blocked
+  breaker exit=1
+    AssertionError: S3-017/018 insufficient slots: expected [], observed [{'deployment_id': 'd', 'ecosystem': 'wren', 'package': 'lib', 'version': '2.0.0'}, {'deployment_id': 'd', 'ecosystem': 'wren', 'package': 'client', 'version': '2.0.0'}]
+  customer-http exit=0
+    PASS S3-002–009 release contract and validation
+    PASS S3-003, S3-010–016 ancestry, diamond, cycle and ecosystem isolation
+    PASS S3-021–032 historical exposure, deployment, filters and risk boundaries
+    PASS S3-011, S3-017–020 joint plan, slot cap, reported application
+  customer-migration exit=0
+    PASS S3-033–038 service export, byte-exact replays, empty migrated dependencies, ecosystem, continuation and historical lower bound
+  customer-regression exit=0
+    PASS S3-001, S3-033: real Stage 1 export, migrated scan, and exact Stage 1 replay
+    PASS S3-001 inherited Ecosystems, Versions, Plans, Yanked releases, Freezes
+  customer-dashboard exit=0
+    PASS dashboard 390px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 768px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 1280px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+  caught-by verifier, breaker
+S3-018 skip unchanged dependents
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=1
+    =================================== FAILURES ===================================
+    =========================== short test summary info ============================
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_3/test_sample.py::test_a_small_quarter_with_requirements_adds_up
+    1 failed, 25 passed in 1.21s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    FAIL joint_plans: AssertionError: S3-017/018 final simultaneous requirements: observed "d1: ('wren', 'api') requires ('wren', 'lib') in {'introduced': None, 'fixed': '1.0.0-1'} with final inventory {('wren', 'api'): '1.0.0-alpha', ('wren', 'worker'): '1.0.0-alpha', ('wren', 'lib'): '1.0.0-1', ('wren', 'unrelated'): '1.0.0-alpha'}", expected None
+    FAIL ecosystem_bounds: AssertionError: S3-017/018 final simultaneous requirements: observed "d1: ('plain', 'api') requires ('plain', 'lib') in {'introduced': '1.9.0', 'fixed': '1.10.0'} with final inventory {('plain', 'api'): '1.9.0', ('plain', 'lib'): '1.10.0'}", expected None
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS differential_5603
+    FAIL differential_11093: AssertionError: S3-017/018 final simultaneous requirements: observed "d1: ('heron', 'api') requires ('heron', 'lib') in {'introduced': None, 'fixed': '2.0'} with final inventory {('wren', 'api'): '1.0.0+build', ('wren', 'lib'): '1.0.0+build', ('wren', 'worker'): '1.0.0+build', ('heron', 'api'): '0!2.0.0a1', ('heron', 'lib'): '2.0', ('heron', 'worker'): '0!2.0.0a1'}", expected None
+    PASS differential_32801
+    STAGE 3 9 passed, 3 failed, 0 blocked
+  breaker exit=1
+    AssertionError: S3-017/018 insufficient slots: expected [], observed [{'deployment_id': 'd', 'ecosystem': 'wren', 'package': 'lib', 'version': '3.0.0'}, {'deployment_id': 'd', 'ecosystem': 'wren', 'package': 'helper', 'version': '2.0.0'}]
+  customer-http exit=1
+    PASS S3-002–009 release contract and validation
+    PASS S3-003, S3-010–016 ancestry, diamond, cycle and ecosystem isolation
+    PASS S3-021–032 historical exposure, deployment, filters and risk boundaries
+    AssertionError: [{'deployment_id': 'd1', 'ecosystem': 'wren', 'package': 'libz', 'version': '1.1.0'}]
+  customer-migration exit=0
+    PASS S3-033–038 service export, byte-exact replays, empty migrated dependencies, ecosystem, continuation and historical lower bound
+  customer-regression exit=0
+    PASS S3-001, S3-033: real Stage 1 export, migrated scan, and exact Stage 1 replay
+    PASS S3-001 inherited Ecosystems, Versions, Plans, Yanked releases, Freezes
+  customer-dashboard exit=0
+    PASS dashboard 390px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 768px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 1280px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+  caught-by builder, shipped, verifier, breaker, customer
+S3-019 omit joint sets
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=1
+    =================================== FAILURES ===================================
+    =========================== short test summary info ============================
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_3/test_sample.py::test_a_small_quarter_with_requirements_adds_up
+    1 failed, 25 passed in 1.20s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    FAIL joint_plans: AssertionError: S3-019 missed admissible closing set d1/A {('wren', 'api'): '1.0.0', ('wren', 'worker'): '1.0.0', ('wren', 'lib'): '1.0.0-1'}; observed plan {}, expected maximal closure under 3 slots
+    FAIL ecosystem_bounds: AssertionError: S3-019 missed admissible closing set d1/A {('plain', 'api'): '2.0.0', ('plain', 'lib'): '1.10.0'}; observed plan {}, expected maximal closure under 2 slots
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS differential_5603
+    PASS differential_11093
+    PASS differential_32801
+    STAGE 3 10 passed, 2 failed, 0 blocked
+  breaker exit=1
+    AssertionError: S3-019 joint closing set: expected {'client': '2.0.0', 'helper': '2.0.0', 'lib': '3.0.0'}, observed {}
+  customer-http exit=1
+    PASS S3-002–009 release contract and validation
+    PASS S3-003, S3-010–016 ancestry, diamond, cycle and ecosystem isolation
+    PASS S3-021–032 historical exposure, deployment, filters and risk boundaries
+    AssertionError: []
+  customer-migration exit=0
+    PASS S3-033–038 service export, byte-exact replays, empty migrated dependencies, ecosystem, continuation and historical lower bound
+  customer-regression exit=0
+    PASS S3-001, S3-033: real Stage 1 export, migrated scan, and exact Stage 1 replay
+    PASS S3-001 inherited Ecosystems, Versions, Plans, Yanked releases, Freezes
+  customer-dashboard exit=0
+    PASS dashboard 390px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 768px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 1280px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+  caught-by builder, shipped, verifier, breaker, customer
+S3-023 read start instead of end of day
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    26 passed in 1.15s
+  verifier exit=1
+    PASS requirement_contract
+    FAIL graph_and_history: AssertionError: ('summary', 2): observed (200, {'day': 2, 'exploited_open': 0, 'open_exposures': 8, 'overdue': 0, 'risk': 1494}), expected (200, {'day': 2, 'open_exposures': 4, 'overdue': 0, 'exploited_open': 0, 'risk': 747})
+    PASS joint_plans
+    PASS ecosystem_bounds
+    FAIL inherited_runtime: AssertionError: ('summary', 2): observed (200, {'day': 2, 'exploited_open': 0, 'open_exposures': 4, 'overdue': 0, 'risk': 980}), expected (200, {'day': 2, 'open_exposures': 2, 'overdue': 0, 'exploited_open': 0, 'risk': 490})
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    FAIL differential_5603: AssertionError: seed=5603 step=10 op=exploit: ('summary', 8): observed (200, {'day': 8, 'exploited_open': 3, 'open_exposures': 6, 'overdue': 6, 'risk': 52250}), expected (200, {'day': 8, 'open_exposures': 2, 'overdue': 2, 'exploited_open': 1, 'risk': 20900})
+    FAIL differential_11093: AssertionError: seed=11093 step=4 op=scan: ('summary', 5): observed (200, {'day': 5, 'exploited_open': 0, 'open_exposures': 5, 'overdue': 0, 'risk': 1140}), expected (200, {'day': 5, 'open_exposures': 3, 'overdue': 0, 'exploited_open': 0, 'risk': 570})
+    FAIL differential_32801: AssertionError: seed=32801 step=2 op=change: ('summary', 2): observed (200, {'day': 2, 'exploited_open': 0, 'open_exposures': 6, 'overdue': 0, 'risk': 1900}), expected (200, {'day': 2, 'open_exposures': 2, 'overdue': 0, 'exploited_open': 0, 'risk': 760})
+    STAGE 3 7 passed, 5 failed, 0 blocked
+  breaker exit=1
+    PASS dependency plans with missing, outgoing and incoming constraints
+    AssertionError: S3-023/024/029 last scan changes version and ancestry: expected [('B', '1.5.0', ['lib'], 3)], observed [('B', '1.0.0', ['lib'], 1)]
+  customer-http exit=1
+    PASS S3-002–009 release contract and validation
+    PASS S3-003, S3-010–016 ancestry, diamond, cycle and ecosystem isolation
+    AssertionError
+  customer-migration exit=0
+    PASS S3-033–038 service export, byte-exact replays, empty migrated dependencies, ecosystem, continuation and historical lower bound
+  customer-regression exit=0
+    PASS S3-001, S3-033: real Stage 1 export, migrated scan, and exact Stage 1 replay
+    PASS S3-001 inherited Ecosystems, Versions, Plans, Yanked releases, Freezes
+  customer-dashboard exit=0
+    PASS dashboard 390px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 768px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 1280px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+  caught-by builder, verifier, breaker, customer
+S3-024 use current ancestry
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    26 passed in 1.14s
+  verifier exit=1
+    PASS requirement_contract
+    FAIL graph_and_history: KeyError: 'lib'
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    FAIL differential_5603: KeyError: 'lib'
+    FAIL differential_11093: AssertionError: seed=11093 step=2 op=scan: ('exposures', 1): observed (200, {'exposures': [{'advisory_id': 'base0', 'deployment_id': 'd1', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 7, 'opened_day': 0, 'overdue': False, 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib']}, {'advisory_id': 'base1', 'deployment_id': 'd1', 'ecosystem': 'heron', 'exploited': False, 'fix_by': 7, 'opened_day': 0, 'overdue': False, 'package': 'lib', 'version': '2.0a1', 'via': []}, {'advisory_id': 'base0', 'deployment_id': 'd2', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 7, 'opened_day': 0, 'overdue': False, 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib']}, {'advisory_id': 'base1', 'deployment_id': 'd2', 'ecosystem': 'heron', 'exploited': False, 'fix_by': 7, 'opened_day': 0, 'overdue': False, 'package': 'lib', 'version': '2.0a1', 'via': ['lib']}], 'has_more': False}), expected (200, {'exposures': [{'deployment_id': 'd1', 'advisory_id': 'base0', 'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib'], 'opened_day': 0, 'fix_by': 7, 'exploited': False, 'overdue': False}, {'deployment_id': 'd1', 'advisory_id': 'base1', 'ecosystem': 'heron', 'package': 'lib', 'version': '2.0a1', 'via': [], 'opened_day': 0, 'fix_by': 7, 'exploited': False, 'overdue': False}, {'deployment_id': 'd2', 'advisory_id': 'base0', 'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib'], 'opened_day': 0, 'fix_by': 7, 'exploited': False, 'overdue': False}, {'deployment_id': 'd2', 'advisory_id': 'base1', 'ecosystem': 'heron', 'package': 'lib', 'version': '2.0a1', 'via': [], 'opened_day': 0, 'fix_by': 7, 'exploited': False, 'overdue': False}], 'has_more': False})
+    FAIL differential_32801: KeyError: 'lib'
+    STAGE 3 8 passed, 4 failed, 0 blocked
+  breaker exit=1
+    PASS dependency plans with missing, outgoing and incoming constraints
+    AssertionError: S3-024 failed ranges still form ancestry: expected ('1.0.0', ['app']), observed ('1.0.0', ['lib'])
+  customer-http exit=1
+    PASS S3-002–009 release contract and validation
+    PASS S3-003, S3-010–016 ancestry, diamond, cycle and ecosystem isolation
+    AssertionError
+  customer-migration exit=0
+    PASS S3-033–038 service export, byte-exact replays, empty migrated dependencies, ecosystem, continuation and historical lower bound
+  customer-regression exit=0
+    PASS S3-001, S3-033: real Stage 1 export, migrated scan, and exact Stage 1 replay
+    PASS S3-001 inherited Ecosystems, Versions, Plans, Yanked releases, Freezes
+  customer-dashboard exit=0
+    PASS dashboard 390px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 768px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 1280px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+  caught-by builder, verifier, breaker, customer
+S3-025 exclude exact flag day
+  builder exit=0
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+  builder-browser exit=1
+    AssertionError
+  shipped exit=1
+    =================================== FAILURES ===================================
+    =========================== short test summary info ============================
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_1/test_sample.py::test_a_small_quarter_adds_up
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_2/test_sample.py::test_a_small_quarter_in_four_ecosystems_adds_up
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_3/test_sample.py::test_a_small_quarter_with_requirements_adds_up
+    3 failed, 23 passed in 1.21s
+  verifier exit=1
+    PASS requirement_contract
+    FAIL graph_and_history: AssertionError: ('exposures', 4): observed (200, {'exposures': [{'advisory_id': 'A', 'deployment_id': 'd1', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 9, 'opened_day': 2, 'overdue': False, 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['api', 'worker']}, {'advisory_id': 'B', 'deployment_id': 'd1', 'ecosystem': 'plain', 'exploited': False, 'fix_by': 32, 'opened_day': 2, 'overdue': False, 'package': 'lib', 'version': '1.9.0', 'via': ['lib']}, {'advisory_id': 'C', 'deployment_id': 'd1', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 182, 'opened_day': 2, 'overdue': False, 'package': 'cyca', 'version': '1.0.0-alpha', 'via': []}, {'advisory_id': 'D', 'deployment_id': 'd1', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 92, 'opened_day': 2, 'overdue': False, 'package': 'api', 'version': '1.0.0-alpha', 'via': ['api']}, {'advisory_id': 'A', 'deployment_id': 'd2', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 10, 'opened_day': 3, 'overdue': False, 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib']}], 'has_more': False}), expected (200, {'exposures': [{'deployment_id': 'd1', 'advisory_id': 'A', 'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['api', 'worker'], 'opened_day': 2, 'fix_by': 9, 'exploited': True, 'overdue': False}, {'deployment_id': 'd1', 'advisory_id': 'B', 'ecosystem': 'plain', 'package': 'lib', 'version': '1.9.0', 'via': ['lib'], 'opened_day': 2, 'fix_by': 32, 'exploited': False, 'overdue': False}, {'deployment_id': 'd1', 'advisory_id': 'C', 'ecosystem': 'wren', 'package': 'cyca', 'version': '1.0.0-alpha', 'via': [], 'opened_day': 2, 'fix_by': 182, 'exploited': False, 'overdue': False}, {'deployment_id': 'd1', 'advisory_id': 'D', 'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0-alpha', 'via': ['api'], 'opened_day': 2, 'fix_by': 92, 'exploited': False, 'overdue': False}, {'deployment_id': 'd2', 'advisory_id': 'A', 'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib'], 'opened_day': 3, 'fix_by': 10, 'exploited': True, 'overdue': False}], 'has_more': False})
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    FAIL dashboard: AssertionError: Locator expected to have text 'exploited'
+    PASS stage1_import
+    PASS stage2_import
+    FAIL differential_5603: AssertionError: seed=5603 step=0 op=exploit: ('exposures', 0): observed (200, {'exposures': [{'advisory_id': 'base0', 'deployment_id': 'd1', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 7, 'opened_day': 0, 'overdue': False, 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib']}, {'advisory_id': 'base1', 'deployment_id': 'd1', 'ecosystem': 'heron', 'exploited': False, 'fix_by': 7, 'opened_day': 0, 'overdue': False, 'package': 'lib', 'version': '2.0a1', 'via': ['api']}, {'advisory_id': 'base0', 'deployment_id': 'd2', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 7, 'opened_day': 0, 'overdue': False, 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib']}, {'advisory_id': 'base1', 'deployment_id': 'd2', 'ecosystem': 'heron', 'exploited': False, 'fix_by': 7, 'opened_day': 0, 'overdue': False, 'package': 'lib', 'version': '2.0a1', 'via': ['api']}], 'has_more': False}), expected (200, {'exposures': [{'deployment_id': 'd1', 'advisory_id': 'base0', 'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib'], 'opened_day': 0, 'fix_by': 7, 'exploited': False, 'overdue': False}, {'deployment_id': 'd1', 'advisory_id': 'base1', 'ecosystem': 'heron', 'package': 'lib', 'version': '2.0a1', 'via': ['api'], 'opened_day': 0, 'fix_by': 7, 'exploited': True, 'overdue': False}, {'deployment_id': 'd2', 'advisory_id': 'base0', 'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib'], 'opened_day': 0, 'fix_by': 7, 'exploited': False, 'overdue': False}, {'deployment_id': 'd2', 'advisory_id': 'base1', 'ecosystem': 'heron', 'package': 'lib', 'version': '2.0a1', 'via': ['api'], 'opened_day': 0, 'fix_by': 7, 'exploited': True, 'overdue': False}], 'has_more': False})
+    FAIL differential_11093: AssertionError: seed=11093 step=21 op=exploit: ('exposures', 22): observed (200, {'exposures': [{'advisory_id': 'A15', 'deployment_id': 'd1', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 202, 'opened_day': 22, 'overdue': False, 'package': 'worker', 'version': '1.0.0-alpha+build', 'via': ['worker']}, {'advisory_id': 'A15', 'deployment_id': 'd2', 'ecosystem': 'wren', 'exploited': False, 'fix_by': 202, 'opened_day': 22, 'overdue': False, 'package': 'worker', 'version': '1.0.0-alpha+build', 'via': ['worker']}], 'has_more': False}), expected (200, {'exposures': [{'deployment_id': 'd1', 'advisory_id': 'A15', 'ecosystem': 'wren', 'package': 'worker', 'version': '1.0.0-alpha+build', 'via': ['worker'], 'opened_day': 22, 'fix_by': 202, 'exploited': True, 'overdue': False}, {'deployment_id': 'd2', 'advisory_id': 'A15', 'ecosystem': 'wren', 'package': 'worker', 'version': '1.0.0-alpha+build', 'via': ['worker'], 'opened_day': 22, 'fix_by': 202, 'exploited': True, 'overdue': False}], 'has_more': False})
+    PASS differential_32801
+    STAGE 3 8 passed, 4 failed, 0 blocked
+  breaker exit=1
+    PASS dependency plans with missing, outgoing and incoming constraints
+    AssertionError: S3-025 flag day is inclusive: expected True, observed False
+  customer-http exit=1
+    PASS S3-002–009 release contract and validation
+    PASS S3-003, S3-010–016 ancestry, diamond, cycle and ecosystem isolation
+    AssertionError
+  customer-migration exit=0
+    PASS S3-033–038 service export, byte-exact replays, empty migrated dependencies, ecosystem, continuation and historical lower bound
+  customer-regression exit=0
+    PASS S3-001, S3-033: real Stage 1 export, migrated scan, and exact Stage 1 replay
+    PASS S3-001 inherited Ecosystems, Versions, Plans, Yanked releases, Freezes
+  customer-dashboard exit=0
+    PASS dashboard 390px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 768px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 1280px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+  caught-by builder, shipped, verifier, breaker, customer
+S3-038 ignore imported lower bound
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    AssertionError: ('/summary?as_of=1', 422, 200, {'day': 1, 'exploited_open': 0, 'open_exposures': 0, 'overdue': 0, 'risk': 0})
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    26 passed in 1.12s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    FAIL stage2_import: AssertionError: (200, {'exposures': [], 'has_more': False}): observed 200, expected 422
+    PASS differential_5603
+    PASS differential_11093
+    PASS differential_32801
+    STAGE 3 11 passed, 1 failed, 0 blocked
+  breaker exit=0
+    PASS dependency plans with missing, outgoing and incoming constraints
+    PASS historical boundaries, ordered same-day writes, exact days, query precedence, concurrency
+    PASS interrupted and malformed writes leave state and retry key intact
+  customer-http exit=0
+    PASS S3-002–009 release contract and validation
+    PASS S3-003, S3-010–016 ancestry, diamond, cycle and ecosystem isolation
+    PASS S3-021–032 historical exposure, deployment, filters and risk boundaries
+    PASS S3-011, S3-017–020 joint plan, slot cap, reported application
+  customer-migration exit=1
+    AssertionError: ('/summary?as_of=3', 422, 200, b'{"day":3,"exploited_open":0,"open_exposures":0,"overdue":0,"risk":0}')
+  customer-regression exit=1
+    AssertionError: ('/summary?as_of=0', 422, 200, b'{"day":0,"exploited_open":0,"open_exposures":0,"overdue":0,"risk":0}')
+  customer-dashboard exit=0
+    PASS dashboard 390px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 768px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+    PASS dashboard 1280px keyboard, loading, rejected token, 50-row cap, state labels, filter, refresh, control names and network
+  caught-by builder, verifier, customer
+seeded=7 builder=6 shipped=3 verifier=7 customer=6 band=7 equivalent=0 uncaught=0
