@@ -1,0 +1,116 @@
+Exposure Stage 3 specification-only freeze
+
+Frozen at 2026-12-19T04:41:57Z
+Suite verify/stage-3/acceptance.py
+Suite SHA-256 d81429be9d3a142f1569cae67d49a4ae658771fe0ea5d196dceeea6571d48a3f
+Suite size 44,277 bytes
+Preserved product baseline named in handoff 19951d259bb0c879d5e63319d4e837f09150d1c3
+Ledger 51168c745a9fd04e595f133e340a4a79f70a2cdb:ledger/stage-3.md
+Ledger SHA-256 5f335e35c1224be9022fdfba4ca5efe9a8fa95b7ae7731884b29525de08db50e
+Stage 1 specification SHA-256 9992e82e1b2b9389258788309124300a5dd0c2a404293cbca9ca3b0338485ad5
+Stage 2 specification SHA-256 c0277bb12795da99c34d5fd32dcb031e8478813f4a75371895b247207788e5f8
+Stage 3 specification SHA-256 228908b55ac0d330fd1d553bf01548bc2d7ddd82104d1092a37f863c3cf9119b
+Protocol SHA-256 c24d97fd6ed4637c2a404b5b84f59aaebe98ca1bb9582339c25353de35090395
+Verifier mandate SHA-256 4facfbd6dbc166146568b29538f57aee1c2eff889e4dacf2900e31e4861bb5ee
+
+No Stage 3 implementation was opened. Existing acceptance files were consulted for
+historical verifier context. Expected results derive from the dispatched specifications
+and ledger. The published Stage 1 release remains the contest baseline. The Stage 2
+archive and BLOCKED verdict remain in force. Stage 4 was unopened.
+
+Clause coverage
+
+S3-001       inherited_runtime, ecosystem_bounds, concurrency, dashboard, stage1_import,
+             stage2_import, and the model-backed journeys. Covers representative inherited
+             reset, auth and request ordering, version comparison, sorted inventory, freezes,
+             yanks, shared and plain slot behavior, retries, token rotation, export/import,
+             same-day and stale-time behavior, and exposure lifecycle and risk. This is
+             bounded regression coverage. The image build, boot, isolation, 2 vCPU/3 GiB,
+             restart persistence, and upper-volume performance require the delivery gate
+             or separate harness evidence. The suite exercises 50 concurrent HTTP requests.
+S3-002–009   requirement_contract, ecosystem_bounds, joint_plans. Includes 0, 10 and 11
+             requirements, missing targets, nested type/field errors, equal or inverted
+             bounds, strict fixed and inclusive introduction, and alias versions.
+S3-010–016   graph_and_history, differential. Multiple roots, diamond paths, failed range
+             with installed target, version changes, same-name packages, disconnected
+             cycle and cycle reachable from a root. Checks the entire via list.
+S3-017–020   joint_plans, ecosystem_bounds, differential. Outgoing and incoming edges
+             checked after choosing all upgrades. Exercises unaffordable, mandatory,
+             yanked and ecosystem-isolated combinations, a pre-existing unrelated invalid
+             edge, and two deployments taking a six-upgrade plan in three shared slots.
+             Verifies that scans, including the same-day scan after application, are the
+             source of running versions.
+S3-021–023   graph_and_history. Checks both bounds, rejected day forms, same-day requests,
+             and status/code with invalid limit or after supplied alongside invalid as_of.
+             Exact validation precedence has an observability exception below.
+S3-024–029   graph_and_history, differential. Historical risk and flags, due/exploit day
+             boundaries, reopening, historical version and graph, deployment, scope,
+             ecosystem, limit and continuation. Checks current versus historical readings.
+S3-030–032   graph_and_history, differential. Historical criticality/window changes, null
+             last_scan_day, final same-day scan, access checks and historical day bounds.
+S3-033–038   stage2_import and stage1_import. Require genuine captured documents and exact
+             status/decoded JSON replay of specified success and refusal responses. Checks
+             scan inventory, ecosystems, dependency-free graph, continued days and plans,
+             token replay, yank/freeze state and Stage 2 import historical floor. Live
+             migration requires genuine exports paired with their captured responses.
+S3-039–042   Documented policy exception. The starting policy is expressly optional via
+             inherited §14. The plan oracle checks normative admissibility and maximality
+             without requiring an order, tie-breaker, oldest among legal plans, or a
+             particular sequence of policy passes.
+
+Assumptions and unresolved observations
+
+- S3-022. UNRESOLVED to the extent of distinguishing validation order via HTTP. The spec
+  requires the same 422 validation_failed result for invalid as_of, limit and after, and
+  does not prescribe field-specific message text. The combined-input cases enforce
+  status/code and a nonempty message. They cannot distinguish the three failures if a
+  service uses one generic message.
+- S3-021/S3-030. Tests cover ordinary decimal forms, negatives, noninteger/empty values,
+  and values above the ceiling. The spec does not define spelling with a leading plus
+  or leading zero, or multiple copies of the same query parameter. These cases have
+  no asserted outcome.
+- S3-015. The requirement array is compared by package, since the spec gives no array
+  order for release records. The via array is checked in exact package order.
+- S3-019. Rule 4 applies only below slot capacity. An addition uses one deployment and
+  preserves all previously chosen upgrades, with slot sharing and dependencies
+  rechecked on the union. Exhaustive search covers the fixture domains, not arbitrary
+  fleets.
+- S3-034. There is no release-read endpoint. A completed legacy release write must
+  replay its old response without a new field. Migration verifies empty requirements
+  through imported installed ancestry and subsequent admissible upgrades. Hidden
+  release storage shape is outside the HTTP contract.
+- S3-038. The Stage 2 migration floor is tested on all three read routes. An earlier
+  day after Stage 1 import has no assertion because Stage 3 explicitly describes the
+  floor for its Stage 2 import and Stage 1 had no historical reads.
+- S3-001 and S3-033–038. Missing browser runtime or genuine versioned export is
+  reported as BLOCKED, with exit 2 unless a failure already requires exit 1.
+  Import format belongs to the service. A hand-built document would not verify
+  migration. Browser coverage is required in a runner with Playwright Chromium.
+
+Replay commands and bounds
+
+python3 verify/stage-3/acceptance.py --self-test
+BASE_URL=http://candidate:8080 python3 verify/stage-3/acceptance.py --stage1-fixture <stage1-json> --stage2-fixture <stage2-json>
+BASE_URL=http://legacy:8080 python3 verify/stage-3/acceptance.py --capture-legacy <1-or-2>
+BASE_URL=http://candidate:8080 python3 verify/stage-3/acceptance.py --case differential_5603 --seed 5603 --steps 36
+
+Run the capture recipe against a clean isolated instance of each approved legacy revision,
+save its JSON stdout as the corresponding fixture, and record the exporter revision and
+fixture digest. Pass the files by argument or STAGE1_FIXTURE and STAGE2_FIXTURE. A candidate
+run without these inputs has two explicit migration coverage blocks. An exact-revision
+runner that supplies only BASE_URL needs a fixture-capable companion run to close those gates.
+
+Differential defaults are seeds 5603, 11093 and 32801, 36 generated operation selections
+per seed, two deployments, two ecosystems, three packages per ecosystem, and three
+pre-ordered version classes per package. Checks current and sampled historical snapshots
+after each selection, then every day through the final accepted day. A failed case emits
+ordered synthetic HTTP operations following REPLAY. A candidate-specific
+verdict will identify any minimized replay and the observed results.
+
+Verified before freeze
+
+Local full-source --self-test exit 0.
+Isolated pure model subset exit 0, source SHA-256 66e95c95edacbbc44dd2ac9b2159f54d2a4a78aa41d05802b73966250e4cd4cd.
+Both printed PASS self_test: ranges, aliases, ancestry, historical weights, plan oracle and capture recipe.
+The isolated pure-check endpoint caps source at 16,384 bytes. The 44,277-byte suite fits
+the separate 128 KiB revision runner envelope. No candidate HTTP run occurred before freeze.
