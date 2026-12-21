@@ -23,3 +23,11 @@ python -m harness run --track exposure --repo /absolute/path/to/draft --all --mo
 ```
 
 The organizer harness reports the results of its shipped checks for each product folder. The original contest-room manifest in the release README applies to `main`.
+
+## Stage 3 candidate
+
+The Builder committed Stage 3 at `ac04ea9a062112e541bddcf078df03a1d7126567` after the Verifier froze its spec-derived suite at `81b54c8a69c423339a49f9f5cf04575286b98d97`. The candidate adds version requirements, dependency ancestry, joint upgrades, and historical reads. The original Stage 1 and Stage 2 source trees are identical to the earlier revisions.
+
+The development-room Verifier recorded a blocked verdict after passing source text into the runner’s suite-commit argument. The first organizer run hit a Docker Hub timeout. A separate isolated operator replay ran the unchanged frozen suite against the exact candidate. It passed all 12 groups including real Stage 1 and 2 migration, Chromium dashboard, 50-request concurrency, and three model-backed differential runs. This receipt is distinct from the seated Verifier's verdict. [Frozen suite](../../../verify/freeze-3.txt) · [Replay output](stage-3-verifier-replay.txt) · [Input hashes](stage-3-inputs.sha256) · [Original blocked verdict](../../../verdicts/ac04ea9a062112e541bddcf078df03a1d7126567-verifier.md)
+
+The continuation room had operator messages for a scoped broker repair, a switch from Antigravity to a separate Codex Verifier after a network failure, and recovery of check execution. These were development actions. The original scored evidence is the separate Stage 1 release on `main`.
