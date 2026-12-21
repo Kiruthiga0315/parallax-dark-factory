@@ -1,0 +1,38 @@
+{
+  "export": {
+    "data": "eJzNVv1u2jAQfxf/bcAhA6l7lWAhN3GLRYiz2GnLprz77s4JhECz0HbahITj+/Dd7z58TpIk4mzNOPu1YZkuc3s86MK7DfueACWtjDepyo0/AiXmfZmtyYC2Ybl+Vimwgem1OnRkT5RXU2T2lY4TPOJLHvNvfMXXspHAfdI623q71wWp4Ja0bOl6ZNgR1aWqKHTV4yDlZLjz+dqJswLyNqzhA7F6IGb9TlcgJxsIjGBS8iRhnsHC6naHvgKzXRiPkAmewib8dyQ8CrZoDpa6JaPnsG0hncVbsW5BKpkLQQ6kmLNBMIG+av0CaxZPVmUJ/9FczAUjecizCD8JWkISMl7UeQ5siEep0r161iGl5vEnhaRSBZGA/2TedIjWci6IaQpf2axOiYwHNY2kGHU+4DF3OCHZAOt0LGj1Sm2C+b7BmbrWTSYCByAPkBJBrYSUAZKeBey1KCbL/ULCYohnnVz2YpytUHPRfhvtQpN2vMv2mynyLFPYp2v40ql1R+f1gYQIFknkZq9zs7MWtcHhscR3HTUpAtig+kVX4ap4ENA6SxFduBwKaRTAe27rN7h2jIfrIkCkkpmMpqwfc+N2J+311yBsqO56CfRgOZ6ltfP2oKvZEvNX6Vwr12Uv2BcjSG8CAKvO2HA5UT3D5XSOb2sihPeDFir9ozZVCIh8x+Kf8MafxQuNfuXMl11NfzOM/8LxkI3+BOndIO18WfRG+iKwFsi6yM7qDKZz/B7Mt3zjE88YLXBJuRGDp0mI3J0Pk1w5v0Xg2/8c8p2PqOY8R06zRtBr4OYrgSZTf1Su2uE7+qR4Zx53uh8ezNMOGBukQf00UeVvyUdZjA==",
+    "format": "exposure-stage-3",
+    "sha256": "eb423afe2a80142a24be0643162c7d9e32d93b13daaed79bc69f1cf3c1eefa5a"
+  },
+  "scan_body": {
+    "day": 5,
+    "packages": [
+      {
+        "package": "app",
+        "version": "1.0.0",
+        "ecosystem": "heron"
+      },
+      {
+        "package": "libz",
+        "version": "1.0.0",
+        "ecosystem": "heron"
+      }
+    ]
+  },
+  "scan_raw": "eyJkZXBsb3ltZW50Ijp7ImNyaXRpY2FsaXR5IjozLCJkZXBsb3ltZW50X2lkIjoibGVnYWN5IiwibGFzdF9zY2FuX2RheSI6NSwicGFja2FnZXMiOlt7ImVjb3N5c3RlbSI6Imhlcm9uIiwicGFja2FnZSI6ImFwcCIsInZlcnNpb24iOiIxLjAuMCJ9LHsiZWNvc3lzdGVtIjoiaGVyb24iLCJwYWNrYWdlIjoibGlieiIsInZlcnNpb24iOiIxLjAuMCJ9XSwidGVhbV9pZCI6InQiLCJ3aW5kb3dzIjpbMCwxLDIsMyw0LDUsNl19fQ==",
+  "advisory_body": {
+    "advisory_id": "legacy-a",
+    "package": "libz",
+    "ecosystem": "heron",
+    "severity": 90,
+    "likelihood": 10,
+    "day": 6,
+    "ranges": [
+      {
+        "introduced": null,
+        "fixed": "2.0"
+      }
+    ]
+  },
+  "advisory_raw": "eyJhZHZpc29yeSI6eyJhZHZpc29yeV9pZCI6ImxlZ2FjeS1hIiwiZWNvc3lzdGVtIjoiaGVyb24iLCJleHBsb2l0ZWRfZGF5IjpudWxsLCJsaWtlbGlob29kIjoxMCwicGFja2FnZSI6ImxpYnoiLCJwdWJsaXNoZWRfZGF5Ijo2LCJyYW5nZXMiOlt7ImZpeGVkIjoiMi4wIiwiaW50cm9kdWNlZCI6bnVsbH1dLCJzZXZlcml0eSI6OTB9fQ=="
+}
