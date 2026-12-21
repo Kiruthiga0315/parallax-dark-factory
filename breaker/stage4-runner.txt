@@ -1,0 +1,15 @@
+Stage 4 scoped candidate evidence
+Product 001c09c59e218c989798b7501fd4289acf34a2e3
+Tree 196cfe033f33ba1f2b735f927218fd2c4ae9b53a
+
+Boundary replay: start_candidate_check(stage=4, revision="001c09c59e218c989798b7501fd4289acf34a2e3", source=<contents of breaker/stage4.py>).
+check_result(job="c9d16a6444004abeb1b7063a2dd3f461"):
+{"stage":4,"revision":"001c09c59e218c989798b7501fd4289acf34a2e3","source_sha256":"472411f21bc4a214b8958e5248267792b44c1d3cb142b7d10395258bf7b16a99","exit_code":0,"output":"PASS late-window boundaries, ordered exposure episodes, two-dimensional history and advisory revisions\nPASS inclusive accepted risk, parallel replay, failed upgrade behavior, slot and day bounds\n","output_truncated":false,"status":"finished"}
+The initial boundary job 9880d20e42084e9cb5f486a0789c1679 also passed. The source above adds the individual-advisory planning check for S4-042.
+
+Legacy capture: start_candidate_check(stage=3, revision="ac04ea9a062112e541bddcf078df03a1d7126567", source=<line CAPTURE = True followed by breaker/stage4_migration.py>).
+check_result(job="fa03b4016f384b65b23c41512e326361") returned exit 0, source SHA-256 effe2fb51c149e1b3d184c37769f2cefe23a0f23b7971ba17006f7218fdcefbe, and a complete LEGACY JSON line. The line's JSON is preserved in breaker/stage4-stage3-fixture.json, SHA-256 675d14bd0c6351d93540fb2e6be7b075060075d67e60cb0500cefd4cc6b098b9 (including the trailing newline).
+
+Migration replay: start_candidate_check(stage=4, revision="001c09c59e218c989798b7501fd4289acf34a2e3", source=<line FIXTURE = __import__("json").loads(<JSON-escaped fixture text without trailing newline>) followed by breaker/stage4_migration.py>).
+check_result(job="0bf8109270504dfaac7a15d715eb9dea"):
+{"stage":4,"revision":"001c09c59e218c989798b7501fd4289acf34a2e3","source_sha256":"a1c3b7336730b56fa8796a37530b9cd58cd59ee48434693f006a5a9cc43da533","exit_code":0,"output":"PASS genuine Stage 3 export, byte-identical replay, imported scan and knowledge floors\n","output_truncated":false,"status":"finished"}
