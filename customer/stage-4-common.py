@@ -75,4 +75,3 @@ def summary(day, count, overdue, exploited, risk):
                     exploited_open=exploited, risk=risk)
     actual = call("/summary?as_of=" + str(day))
     assert actual == expected, (actual, expected)
-
