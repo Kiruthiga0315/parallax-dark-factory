@@ -1,0 +1,437 @@
+Captured genuine Stage 1 exports from 001c09c59e218c989798b7501fd4289acf34a2e3:stage-1
+Captured genuine Stage 2 exports from 001c09c59e218c989798b7501fd4289acf34a2e3:stage-2
+Captured genuine Stage 3 exports from 001c09c59e218c989798b7501fd4289acf34a2e3:stage-3
+Exact revision baseline
+  builder exit=0
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    PASS: amendments, withdrawal, backdated exploitation, acceptance windows, late scans, knowledge cutoffs, and Stage 4 state transfer
+    PASS: real Stage 3 export restored history and replay, with imported late-scan and knowledge floors
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    32 passed in 2.65s
+  verifier exit=0
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    PASS advisory_revisions
+    PASS late_scans_and_knowledge
+    PASS accepted_risk
+    PASS concurrent_retries
+    PASS stage3_import
+    PASS temporal_differential_7403
+    PASS temporal_differential_16057
+    PASS temporal_differential_48119
+  breaker exit=0
+    PASS late-window boundaries, ordered exposure episodes, two-dimensional history and advisory revisions
+    PASS inclusive accepted risk, parallel replay, failed upgrade behavior, slot and day bounds
+    PASS interrupted acceptance leaves application state and retry key intact
+S4-021 retain an exposure through an uncovered scan
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=1
+    =================================== FAILURES ===================================
+    =========================== short test summary info ============================
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_4/test_sample.py::test_a_small_quarter_with_revisions_adds_up
+    1 failed, 31 passed in 1.86s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    PASS advisory_revisions
+    FAIL late_scans_and_knowledge: AssertionError: ('summary', 8, None): observed (200, {'day': 8, 'exploited_open': 0, 'open_exposures': 2, 'overdue': 0, 'risk': 525}), expected (200, {'day': 8, 'open_exposures': 0, 'overdue': 0, 'exploited_open': 0, 'risk': 0})
+    PASS accepted_risk
+    PASS concurrent_retries
+    FAIL stage3_import: AssertionError: : observed (200, {'exposures': [{'accepted_until': None, 'advisory_id': 'A', 'deployment_id': 'd1', 'ecosystem': 'wren', 'exploited': True, 'fix_by': 10, 'opened_day': 3, 'overdue': False, 'package': 'lib', 'version': '1.0.0-1', 'via': ['app']}], 'has_more': False}), expected (200, {'exposures': [], 'has_more': False})
+    FAIL temporal_differential_7403: AssertionError: seed=7403 step=4 op=late as_of=0 known=12: ('summary', 12, None): observed (200, {'day': 12, 'exploited_open': 0, 'open_exposures': 1, 'overdue': 1, 'risk': 1425}), expected (200, {'day': 12, 'open_exposures': 0, 'overdue': 0, 'exploited_open': 0, 'risk': 0})
+    FAIL temporal_differential_16057: AssertionError: seed=16057 step=10 op=late as_of=15 known=15: ('summary', 16, None): observed (200, {'day': 16, 'exploited_open': 2, 'open_exposures': 4, 'overdue': 0, 'risk': 3340}), expected (200, {'day': 16, 'open_exposures': 3, 'overdue': 0, 'exploited_open': 1, 'risk': 3340})
+    FAIL temporal_differential_48119: AssertionError: seed=48119 step=2 op=late as_of=4 known=4: ('summary', 4, None): observed (200, {'day': 4, 'exploited_open': 2, 'open_exposures': 4, 'overdue': 0, 'risk': 4180}), expected (200, {'day': 4, 'open_exposures': 3, 'overdue': 0, 'exploited_open': 1, 'risk': 3230})
+  breaker exit=1
+    AssertionError: S4-021 next scan starts a separate episode: expected [('1.0.0', 9, 16, False)], observed [('1.0.0', 2, 9, False)]
+  caught-by builder, shipped, verifier, breaker
+S4-023 keep the original deadline on severity amendment
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=1
+    =================================== FAILURES ===================================
+    =========================== short test summary info ============================
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_4/test_sample.py::test_a_small_quarter_with_revisions_adds_up
+    1 failed, 31 passed in 4.35s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    FAIL advisory_revisions: AssertionError: ('summary', 11, None): observed (200, {'day': 11, 'exploited_open': 0, 'open_exposures': 1, 'overdue': 1, 'risk': 1500}), expected (200, {'day': 11, 'open_exposures': 1, 'overdue': 0, 'exploited_open': 0, 'risk': 300})
+    PASS late_scans_and_knowledge
+    PASS accepted_risk
+    PASS concurrent_retries
+    PASS stage3_import
+    PASS temporal_differential_7403
+    FAIL temporal_differential_16057: AssertionError: seed=16057 step=21 op=amend as_of=12 known=14: ('summary', 28, None): observed (200, {'day': 28, 'exploited_open': 2, 'open_exposures': 3, 'overdue': 1, 'risk': 9640}), expected (200, {'day': 28, 'open_exposures': 3, 'overdue': 0, 'exploited_open': 2, 'risk': 3400})
+    FAIL temporal_differential_48119: AssertionError: seed=48119 step=3 op=amend as_of=3 known=3: ('exposures', {}): observed (200, {'exposures': [{'accepted_until': None, 'advisory_id': 'plain', 'deployment_id': 'd1', 'ecosystem': 'plain', 'exploited': False, 'fix_by': 8, 'opened_day': 1, 'overdue': False, 'package': 'lib', 'version': '1.9.0', 'via': ['api']}, {'accepted_until': None, 'advisory_id': 'wren', 'deployment_id': 'd1', 'ecosystem': 'wren', 'exploited': True, 'fix_by': 8, 'opened_day': 1, 'overdue': False, 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['api']}, {'accepted_until': None, 'advisory_id': 'plain', 'deployment_id': 'd2', 'ecosystem': 'plain', 'exploited': False, 'fix_by': 8, 'opened_day': 1, 'overdue': False, 'package': 'lib', 'version': '1.9.0', 'via': ['api']}], 'has_more': False}), expected (200, {'exposures': [{'deployment_id': 'd1', 'advisory_id': 'plain', 'ecosystem': 'plain', 'package': 'lib', 'version': '1.9.0', 'via': ['api'], 'opened_day': 1, 'fix_by': 181, 'exploited': False, 'overdue': False, 'accepted_until': None}, {'deployment_id': 'd1', 'advisory_id': 'wren', 'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['api'], 'opened_day': 1, 'fix_by': 8, 'exploited': True, 'overdue': False, 'accepted_until': None}, {'deployment_id': 'd2', 'advisory_id': 'plain', 'ecosystem': 'plain', 'package': 'lib', 'version': '1.9.0', 'via': ['api'], 'opened_day': 1, 'fix_by': 181, 'exploited': False, 'overdue': False, 'accepted_until': None}], 'has_more': False})
+  breaker exit=1
+    AssertionError: S4-023 deadline uses severity at read time: expected [('1.0.0', 4, 34, True)], observed [('1.0.0', 4, 11, True)]
+  caught-by builder, shipped, verifier, breaker
+S4-026 reject exactly 14 days late
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    AssertionError: ('/deployments/d/scans', 200, 409, {'error': {'code': 'stale_time', 'message': 'The request day is earlier than the highest accepted day.'}})
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=1
+    =================================== FAILURES ===================================
+    =========================== short test summary info ============================
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_4/test_sample.py::test_a_late_scan_rewrites_the_days_it_covers
+    1 failed, 31 passed in 2.78s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    PASS advisory_revisions
+    FAIL late_scans_and_knowledge: AssertionError: ('scan', 6, 'd1', {('plain', 'lib'): '2.0.0'}): observed (409, {'error': {'code': 'stale_time', 'message': 'The request day is earlier than the highest accepted day.'}}), expected (200, {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 5, 'windows': [0, 1, 2, 3, 4, 5, 6], 'packages': [{'ecosystem': 'plain', 'package': 'lib', 'version': '1.10.0'}], 'last_scan_day': 10}})
+    PASS accepted_risk
+    PASS concurrent_retries
+    PASS stage3_import
+    PASS temporal_differential_7403
+    FAIL temporal_differential_16057: AssertionError: ('scan', 5, 'd1', {('plain', 'api'): '1.9.0', ('plain', 'lib'): '1.10.0', ('wren', 'api'): '1.0.0-1', ('wren', 'lib'): '1.0.0-alpha'}): observed (409, {'error': {'code': 'stale_time', 'message': 'The request day is earlier than the highest accepted day.'}}), expected (200, {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 4, 'windows': [0, 1, 2, 3, 4, 5, 6], 'packages': [{'ecosystem': 'plain', 'package': 'api', 'version': '1.10.0'}, {'ecosystem': 'plain', 'package': 'lib', 'version': '1.9.0'}, {'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0-alpha'}, {'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha'}], 'last_scan_day': 16}})
+    PASS temporal_differential_48119
+  breaker exit=1
+    AssertionError: /deployments/d/scans: expected 200, observed 409
+  caught-by builder, shipped, verifier, breaker
+S4-029 report last arrival instead of highest scan day
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    32 passed in 2.63s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    PASS advisory_revisions
+    FAIL late_scans_and_knowledge: AssertionError: ('scan', 6, 'd1', {('plain', 'lib'): '2.0.0'}): observed (200, {'deployment': {'criticality': 5, 'deployment_id': 'd1', 'last_scan_day': 6, 'packages': [{'ecosystem': 'plain', 'package': 'lib', 'version': '1.10.0'}], 'team_id': 't1', 'windows': [0, 1, 2, 3, 4, 5, 6]}}), expected (200, {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 5, 'windows': [0, 1, 2, 3, 4, 5, 6], 'packages': [{'ecosystem': 'plain', 'package': 'lib', 'version': '1.10.0'}], 'last_scan_day': 10}})
+    PASS accepted_risk
+    PASS concurrent_retries
+    PASS stage3_import
+    FAIL temporal_differential_7403: AssertionError: ('scan', 0, 'd1', {('plain', 'api'): '2.0.0', ('plain', 'lib'): '2.0.0', ('wren', 'api'): '1.0.0', ('wren', 'lib'): '1.0.0-1'}): observed (200, {'deployment': {'criticality': 3, 'deployment_id': 'd1', 'last_scan_day': 0, 'packages': [{'ecosystem': 'plain', 'package': 'api', 'version': '1.9.0'}, {'ecosystem': 'plain', 'package': 'lib', 'version': '2.0.0'}, {'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0'}, {'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0'}], 'team_id': 't1', 'windows': [0, 1, 2, 3, 4, 5, 6]}}), expected (200, {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 3, 'windows': [0, 1, 2, 3, 4, 5, 6], 'packages': [{'ecosystem': 'plain', 'package': 'api', 'version': '1.9.0'}, {'ecosystem': 'plain', 'package': 'lib', 'version': '2.0.0'}, {'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0'}, {'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0'}], 'last_scan_day': 5}})
+    FAIL temporal_differential_16057: AssertionError: ('scan', 5, 'd1', {('plain', 'api'): '1.9.0', ('plain', 'lib'): '1.10.0', ('wren', 'api'): '1.0.0-1', ('wren', 'lib'): '1.0.0-alpha'}): observed (200, {'deployment': {'criticality': 4, 'deployment_id': 'd1', 'last_scan_day': 5, 'packages': [{'ecosystem': 'plain', 'package': 'api', 'version': '1.10.0'}, {'ecosystem': 'plain', 'package': 'lib', 'version': '1.9.0'}, {'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0-alpha'}, {'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha'}], 'team_id': 't1', 'windows': [0, 1, 2, 3, 4, 5, 6]}}), expected (200, {'deployment': {'deployment_id': 'd1', 'team_id': 't1', 'criticality': 4, 'windows': [0, 1, 2, 3, 4, 5, 6], 'packages': [{'ecosystem': 'plain', 'package': 'api', 'version': '1.10.0'}, {'ecosystem': 'plain', 'package': 'lib', 'version': '1.9.0'}, {'ecosystem': 'wren', 'package': 'api', 'version': '1.0.0-alpha'}, {'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha'}], 'last_scan_day': 16}})
+    PASS temporal_differential_48119
+  breaker exit=1
+    AssertionError: S4-029 latest scan date stays at 9: expected 9, observed 4
+  caught-by builder, verifier, breaker
+S4-032 ignore the knowledge prefix
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=1
+    =================================== FAILURES ===================================
+    =========================== short test summary info ============================
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_4/test_sample.py::test_a_small_quarter_with_revisions_adds_up
+    1 failed, 31 passed in 2.66s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    FAIL advisory_revisions: AssertionError: ('summary', 2, 12): observed (200, {'day': 2, 'exploited_open': 1, 'open_exposures': 1, 'overdue': 0, 'risk': 2700}), expected (200, {'day': 2, 'open_exposures': 1, 'overdue': 0, 'exploited_open': 0, 'risk': 270})
+    FAIL late_scans_and_knowledge: AssertionError: ('summary', 8, 14): observed (200, {'day': 8, 'exploited_open': 0, 'open_exposures': 0, 'overdue': 0, 'risk': 0}), expected (200, {'day': 8, 'open_exposures': 2, 'overdue': 0, 'exploited_open': 0, 'risk': 525})
+    PASS accepted_risk
+    PASS concurrent_retries
+    FAIL stage3_import: AssertionError: : observed (200, {'exposures': [], 'has_more': False}), expected (200, {'exposures': [{'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha', 'deployment_id': 'd1', 'advisory_id': 'A', 'opened_day': 3, 'fix_by': 10, 'exploited': True, 'overdue': False, 'via': ['app'], 'accepted_until': None}], 'has_more': False})
+    PASS temporal_differential_7403
+    FAIL temporal_differential_16057: AssertionError: seed=16057 step=1 op=exploit as_of=5 known=5: ('summary', 5, 5): observed (200, {'day': 5, 'exploited_open': 2, 'open_exposures': 2, 'overdue': 0, 'risk': 6650}), expected (200, {'day': 5, 'open_exposures': 2, 'overdue': 0, 'exploited_open': 0, 'risk': 665})
+    FAIL temporal_differential_48119: AssertionError: seed=48119 step=0 op=exploit as_of=3 known=3: ('summary', 3, 3): observed (200, {'day': 3, 'exploited_open': 2, 'open_exposures': 4, 'overdue': 0, 'risk': 7315}), expected (200, {'day': 3, 'open_exposures': 4, 'overdue': 0, 'exploited_open': 0, 'risk': 1330})
+  breaker exit=1
+    AssertionError: S4-032 known prefix excludes the late insertion: expected [('1.0.0', 2, 9, False)], observed []
+  caught-by builder, shipped, verifier, breaker
+S4-038 expire acceptance on its last day
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    32 passed in 2.65s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    PASS advisory_revisions
+    PASS late_scans_and_knowledge
+    FAIL accepted_risk: AssertionError: ('summary', 10, None): observed (200, {'day': 10, 'exploited_open': 2, 'open_exposures': 3, 'overdue': 2, 'risk': 20425}), expected (200, {'day': 10, 'open_exposures': 3, 'overdue': 1, 'exploited_open': 2, 'risk': 1425})
+    PASS concurrent_retries
+    PASS stage3_import
+    PASS temporal_differential_7403
+    PASS temporal_differential_16057
+    PASS temporal_differential_48119
+  breaker exit=1
+    PASS late-window boundaries, ordered exposure episodes, two-dimensional history and advisory revisions
+    AssertionError: S4-042 accepted exposure can be left off an underfilled plan: expected [], observed [{'deployment_id': 'd', 'ecosystem': 'plain', 'package': 'lib', 'version': '2.0.0'}]
+  caught-by builder, verifier, breaker
+S4-039 choose the shortest overlapping acceptance
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    32 passed in 2.61s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    PASS advisory_revisions
+    PASS late_scans_and_knowledge
+    FAIL accepted_risk: AssertionError: ('exposures', {'as_of': 10}): observed (200, {'exposures': [{'accepted_until': 14, 'advisory_id': 'A', 'deployment_id': 'd1', 'ecosystem': 'plain', 'exploited': True, 'fix_by': 8, 'opened_day': 1, 'overdue': False, 'package': 'lib', 'version': '1.9.0', 'via': ['lib']}, {'accepted_until': None, 'advisory_id': 'B', 'deployment_id': 'd1', 'ecosystem': 'plain', 'exploited': False, 'fix_by': 8, 'opened_day': 1, 'overdue': True, 'package': 'other', 'version': '1.9.0', 'via': ['other']}, {'accepted_until': 10, 'advisory_id': 'A', 'deployment_id': 'd2', 'ecosystem': 'plain', 'exploited': True, 'fix_by': 8, 'opened_day': 1, 'overdue': False, 'package': 'lib', 'version': '1.9.0', 'via': ['lib']}], 'has_more': False}), expected (200, {'exposures': [{'deployment_id': 'd1', 'advisory_id': 'A', 'ecosystem': 'plain', 'package': 'lib', 'version': '1.9.0', 'via': ['lib'], 'opened_day': 1, 'fix_by': 8, 'exploited': True, 'overdue': False, 'accepted_until': 17}, {'deployment_id': 'd1', 'advisory_id': 'B', 'ecosystem': 'plain', 'package': 'other', 'version': '1.9.0', 'via': ['other'], 'opened_day': 1, 'fix_by': 8, 'exploited': False, 'overdue': True, 'accepted_until': None}, {'deployment_id': 'd2', 'advisory_id': 'A', 'ecosystem': 'plain', 'package': 'lib', 'version': '1.9.0', 'via': ['lib'], 'opened_day': 1, 'fix_by': 8, 'exploited': True, 'overdue': False, 'accepted_until': 10}], 'has_more': False})
+    PASS concurrent_retries
+    PASS stage3_import
+    PASS temporal_differential_7403
+    FAIL temporal_differential_16057: AssertionError: seed=16057 step=24 op=accept as_of=27 known=29: ('exposures', {}): observed (200, {'exposures': [{'accepted_until': 36, 'advisory_id': 'A7', 'deployment_id': 'd1', 'ecosystem': 'plain', 'exploited': False, 'fix_by': 43, 'opened_day': 13, 'overdue': False, 'package': 'lib', 'version': '1.9.0', 'via': ['api']}], 'has_more': False}), expected (200, {'exposures': [{'deployment_id': 'd1', 'advisory_id': 'A7', 'ecosystem': 'plain', 'package': 'lib', 'version': '1.9.0', 'via': ['api'], 'opened_day': 13, 'fix_by': 43, 'exploited': False, 'overdue': False, 'accepted_until': 43}], 'has_more': False})
+    FAIL temporal_differential_48119: AssertionError: seed=48119 step=13 op=accept as_of=13 known=14: ('exposures', {}): observed (200, {'exposures': [{'accepted_until': 18, 'advisory_id': 'wren', 'deployment_id': 'd1', 'ecosystem': 'wren', 'exploited': True, 'fix_by': 19, 'opened_day': 12, 'overdue': False, 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib']}], 'has_more': False}), expected (200, {'exposures': [{'deployment_id': 'd1', 'advisory_id': 'wren', 'ecosystem': 'wren', 'package': 'lib', 'version': '1.0.0-alpha', 'via': ['lib'], 'opened_day': 12, 'fix_by': 19, 'exploited': True, 'overdue': False, 'accepted_until': 26}], 'has_more': False})
+  breaker exit=1
+    PASS late-window boundaries, ordered exposure episodes, two-dimensional history and advisory revisions
+    AssertionError: S4-039 overlapping acceptance takes the greatest until: expected 12, observed 10
+  caught-by builder, verifier, breaker
+S4-041 count accepted weight in risk
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    AssertionError
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=1
+    =================================== FAILURES ===================================
+    =========================== short test summary info ============================
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_4/test_sample.py::test_an_accepted_exposure_weighs_nothing
+    FAILED ../../../../Dark Factory/operator/reference/kickoff/challenges/exposure/test/stage_4/test_sample.py::test_a_small_quarter_with_revisions_adds_up
+    2 failed, 30 passed in 1.98s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    PASS advisory_revisions
+    PASS late_scans_and_knowledge
+    FAIL accepted_risk: AssertionError: ('summary', 10, None): observed (200, {'day': 10, 'exploited_open': 2, 'open_exposures': 3, 'overdue': 1, 'risk': 8075}), expected (200, {'day': 10, 'open_exposures': 3, 'overdue': 1, 'exploited_open': 2, 'risk': 1425})
+    PASS concurrent_retries
+    PASS stage3_import
+    PASS temporal_differential_7403
+    FAIL temporal_differential_16057: AssertionError: seed=16057 step=2 op=accept as_of=4 known=6: ('summary', 6, None): observed (200, {'day': 6, 'exploited_open': 2, 'open_exposures': 2, 'overdue': 0, 'risk': 6650}), expected (200, {'day': 6, 'open_exposures': 2, 'overdue': 0, 'exploited_open': 2, 'risk': 2850})
+    FAIL temporal_differential_48119: AssertionError: seed=48119 step=5 op=accept as_of=3 known=3: ('summary', 9, None): observed (200, {'day': 9, 'exploited_open': 1, 'open_exposures': 1, 'overdue': 0, 'risk': 2850}), expected (200, {'day': 9, 'open_exposures': 1, 'overdue': 0, 'exploited_open': 1, 'risk': 0})
+  breaker exit=1
+    PASS late-window boundaries, ordered exposure episodes, two-dimensional history and advisory revisions
+    AssertionError: S4-040/041 accepted day does not contribute overdue or risk: expected (0, 0, 1), observed (0, 270, 1)
+  caught-by builder, shipped, verifier, breaker
+S4-042 suppress an unrelated advisory on the same deployment
+  builder exit=0
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    PASS: amendments, withdrawal, backdated exploitation, acceptance windows, late scans, knowledge cutoffs, and Stage 4 state transfer
+    PASS: real Stage 3 export restored history and replay, with imported late-scan and knowledge floors
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    32 passed in 2.59s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    PASS advisory_revisions
+    PASS late_scans_and_knowledge
+    FAIL accepted_risk: AssertionError: S3-019 missed admissible closing set d1/B {('plain', 'other'): '2.0.0'}; observed plan {}, expected maximal closure under 5 slots
+    PASS concurrent_retries
+    PASS stage3_import
+    PASS temporal_differential_7403
+    PASS temporal_differential_16057
+    PASS temporal_differential_48119
+  breaker exit=1
+    PASS late-window boundaries, ordered exposure episodes, two-dimensional history and advisory revisions
+    AssertionError: S4-042 acceptance of A does not suppress a closing upgrade for B: expected [{'deployment_id': 'd', 'ecosystem': 'plain', 'package': 'lib', 'version': '2.0.0'}], observed []
+  caught-by verifier, breaker
+S4-049 ignore the imported late-scan floor
+  builder exit=1
+    PASS: authorization, concurrent retries, numeric versions, scans, exposures, plans, risk, rotation, state transfer, exact days
+    PASS: four ecosystems, equivalent versions, spelling preservation, shared slots, inclusive freezes, yanks, Stage 2 state transfer
+    PASS: ungraceful process exit and reopen preserved committed state and retries
+    PASS: real Stage 1 export imported and successful and refused legacy replays preserved
+    PASS: requirement validation, simultaneous upgrades, dependency ancestry, historical days, history export
+    PASS: real Stage 2 export imported with ecosystem, replay, historical floor and continued quarter
+    PASS: amendments, withdrawal, backdated exploitation, acceptance windows, late scans, knowledge cutoffs, and Stage 4 state transfer
+    AssertionError: ('/deployments/d/scans', 409, 200, {'deployment': {'criticality': 5, 'deployment_id': 'd', 'last_scan_day': 16, 'packages': [], 'team_id': 't', 'windows': [1]}})
+  builder-browser exit=0
+    PASS: offline mobile dashboard, ops authentication, ecosystem filtering, refresh, and exact decimal days
+  shipped exit=0
+    32 passed in 2.64s
+  verifier exit=1
+    PASS requirement_contract
+    PASS graph_and_history
+    PASS joint_plans
+    PASS ecosystem_bounds
+    PASS inherited_runtime
+    PASS concurrency
+    PASS dashboard
+    PASS stage1_import
+    PASS stage2_import
+    PASS inherited_differential_5603
+    PASS inherited_differential_11093
+    PASS inherited_differential_32801
+    PASS advisory_revisions
+    PASS late_scans_and_knowledge
+    PASS accepted_risk
+    PASS concurrent_retries
+    FAIL stage3_import: AssertionError: (200, {'deployment': {'criticality': 3, 'deployment_id': 'd1', 'last_scan_day': 5, 'packages': [], 'team_id': 't1', 'windows': [0, 1, 2, 3, 4, 5, 6]}}): observed 200, expected 409
+    PASS temporal_differential_7403
+    PASS temporal_differential_16057
+    PASS temporal_differential_48119
+  breaker exit=0
+    PASS late-window boundaries, ordered exposure episodes, two-dimensional history and advisory revisions
+    PASS inclusive accepted risk, parallel replay, failed upgrade behavior, slot and day bounds
+    PASS interrupted acceptance leaves application state and retry key intact
+  caught-by builder, verifier
+seeded=10 builder=9 shipped=5 verifier=10 breaker=9 band=10 equivalent=0 uncaught=0

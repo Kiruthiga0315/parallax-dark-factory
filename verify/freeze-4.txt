@@ -1,0 +1,126 @@
+Exposure Stage 4 specification-only freeze
+
+Frozen at 2026-12-21T15:38:04Z
+Suite verify/stage-4/acceptance.py
+Suite SHA-256 a8471e03f68dba3a4b3fd6bc7f3ab77e20dcbdfd0b3eb7add640f866d091527e
+Suite size 73,793 bytes
+Inherited product ac04ea9a062112e541bddcf078df03a1d7126567
+Stage 3 finalization evidence 876fdfc73f76c73888a3d1f1ac4df5ae06946f75
+Inherited independent Stage 3 verdict evidence 540a7570e43da8298e1953b068b2145703ed2b87
+Stage 4 ledger c0bee8819b64a3769aee61c8838f03e2a1e83cc6:ledger/stage-4.md
+Stage 4 ledger SHA-256 e9782a5ebc0a20bd3c5fe06ec3f72207b7a89c1ef7d5735ce59f3b6f00fc8933
+Stage 4 specification SHA-256 fe46c716be02b5615b9f56b8ec45240d63ed9f5eac799b5b5c4983dbae986923
+Protocol SHA-256 c24d97fd6ed4637c2a404b5b84f59aaebe98ca1bb9582339c25353de35090395
+Verifier mandate SHA-256 4facfbd6dbc166146568b29538f57aee1c2eff889e4dacf2900e31e4861bb5ee
+
+Only specifications, ledger, and inherited Verifier evidence were used to design
+these checks. No Stage 4 implementation was examined. The published contest
+Stage 1 baseline and the archived Stage 2 verdict retain their original scope.
+
+Clause coverage
+
+S4-001       Runs the inherited Stage 3 suite's cases, inherited differential seeds,
+             Chromium dashboard, runtime, concurrency, ecosystem ranges, joint plans,
+             historical reads and both older migrations. The stand-alone suite retains
+             the earlier suite's expectations for inherited fields. See verify/freeze-3.txt
+             for inherited coverage and the delivery-gate checks outside the suite.
+S4-002–012   advisory_revisions and concurrent_retries. Checks endpoint roles and
+             paths, malformed and boundary values, omitted fields, lifecycle and
+             metadata, same-day revisions, withdrawn responses, retries and key reuse.
+S4-013–016   advisory_revisions and temporal differential. Includes zero, flag day,
+             publication day, before-publication and invalid since values, and
+             the no-since default. Distinguishes a retroactive flag from what was known.
+S4-017–025   advisory_revisions, late_scans_and_knowledge, and temporal differential.
+             Evaluates effective-day moments, ties by acceptance order, and closure
+             and reopening. Checks fix_by using the severity on the day read, coverage
+             at publication and withdrawal, historical ancestry and latest knowledge.
+S4-026–029   late_scans_and_knowledge and temporal differential. Inclusive 14 and stale
+             15 day cases, non-scan stale requests, the scan superseding a late scan,
+             ties, maximum last_scan_day and exact idempotent replay of a late scan.
+S4-030–032   late_scans_and_knowledge and temporal differential. Inclusive known
+             boundaries, invalid combinations, coupled filters and pagination, and
+             the acceptance-order cutoff before a later-day accepted request. Rechecks
+             prefix behavior after native export/import.
+S4-033–037   accepted_risk and concurrent_retries. Both permitted roles, scoping,
+             not_exposed for unknown or unexposed advisories, until validation, exact
+             repeat, conflict, preserved refusals, and concurrent repeat equivalence.
+S4-038–041   accepted_risk and temporal differential. Pair-specific open/reopened
+             episodes, overlapping intervals, maximum end, last accepted day, earliest
+             unaccepted day, due suppression and zero risk while counts remain intact.
+S4-042       accepted_risk, temporal differential and a pure oracle anchor. Mandatory
+             closure remains for eligible unaccepted exposures. The model also accepts
+             a below-capacity empty plan when the only closable exposure is accepted.
+S4-043       accepted_risk and temporal differential. The plan is followed by current
+             reads and a scan reporting changes with the failed-upgrade version still
+             installed. Random journeys sometimes skip all or part of the planned work.
+S4-044–050   stage3_import and inherited stage1_import/stage2_import. Stage 3 checks
+             genuine fixture replay of completed success and refusal responses, initial
+             amendment and acceptance indicators, dependency ancestry, continued
+             quarter, stale scan floor and known floor, both inclusive boundaries,
+             and knowledge across a late scan at the floor.
+S4-051       Documented optional policy exception. Inherited §14 makes the starting
+             policy optional. The oracle judges mandatory rules without selecting a
+             policy or requiring exact upgrade choices for accepted exposures.
+
+Assumptions and coverage exceptions
+
+- S4-026–029. The scan write response reports the current deployment record. An accepted
+  late scan must preserve the highest scan day and the inventory of a later scan. Tests
+  count replay as the original recorded response with no new timeline mutation.
+- S4-031. UNRESOLVED as a distinct observation when as_of and known share the same generic
+  422 validation_failed response. The API does not require a field-specific message.
+  Combined bad-input cases check the status and code.
+- S4-032. The cutoff uses the original accepted write order, retaining later-arriving
+  late scans only when they occur before the first accepted write after known. Timeline
+  changes replay in effective day and accepted order. Exploitation uses the effective
+  since day if the flag is visible to the selected prefix, including a flag received
+  after as_of. Ordinary as_of reads use the complete accepted log.
+- S4-038–042. Acceptance belongs to the deployment/advisory pair, survives a reopened
+  episode, and suppresses only overdue status and weight. Accepted exposures remain
+  in counts. Rule 4 does not require closing accepted exposures. A legal plan may
+  still upgrade one, so that policy choice has no required HTTP outcome.
+- S4-044–050. Existing fixture capture for Stage 1 and Stage 2 remains compatible
+  with the inherited frozen recipes. Stage 3 capture requires the approved Stage 3
+  product and this suite's capture recipe. Native Stage 3 history predating the
+  export remains readable once known is at or above the import floor. Exact replay
+  compares status and decoded JSON, including the absence of newer fields.
+- S4-001. Stage 3 comparison helpers project ordinary Stage 4 results to inherited
+  fields, while Stage 4 journeys assert the full added record fields. Pre-export
+  legacy replay bypasses that projection. Chromium must be available in the exact
+  revision runner. Container resource, restart and upper-volume checks remain separate.
+
+Scoped candidate run and replay
+
+Use run_revision_check(stage=4, revision=<exact Builder product commit>, suite=<full
+Git evidence commit containing this freeze>). The 73,793-byte source is below the
+128 KiB revision-runner limit. All 20 named checks run by default.
+
+Independent migration requires a fixture-enabled runner, with read-only STAGE1_FIXTURE,
+STAGE2_FIXTURE and STAGE3_FIXTURE paths. Stage 3's runner receipt showed the first two
+inputs for that run. The Stage 4 configuration and Stage 3 input must be confirmed on
+the Stage 4 run. Missing genuine inputs produce a BLOCKED result. Capture inputs with
+the frozen recipe using separate scoped Stage 1, Stage 2 and Stage 3 instances. Record
+the exporter revisions, the SHA-256 of each output, and fixture provenance the runner
+exposes. The stage runner accepts revision, stage and suite commit and has no explicit
+fixture arguments. Use an authorized fixture-enabled configuration or a scoped companion
+run if the Stage 4 runner does not expose all three inputs.
+
+python3 verify/stage-4/acceptance.py --self-test
+BASE_URL=http://legacy:8080 python3 verify/stage-4/acceptance.py --capture-legacy <1-or-2-or-3>
+BASE_URL=http://candidate:8080 python3 verify/stage-4/acceptance.py --stage1-fixture <stage1-json> --stage2-fixture <stage2-json> --stage3-fixture <stage3-json>
+BASE_URL=http://candidate:8080 python3 verify/stage-4/acceptance.py --case temporal_differential_7403 --seed 7403 --steps 36
+
+Temporal differential bounds are seeds 7403, 16057 and 48119, 36 generated operation
+selections each, two deployments, two ecosystems, two package names per ecosystem,
+and three version classes per package. At every selection the oracle tests current,
+sampled historical, and sampled knowledge-prefix reads. Inherited differential bounds
+are seeds 5603, 11093 and 32801, 36 operation selections each, two deployments, two
+ecosystems and three names/versions per ecosystem. Failures print an HTTP trace.
+Any candidate divergence will receive a minimized replay in its exact-revision verdict.
+
+Verified before freeze
+
+Local full-source --self-test exited 0, including both model self-tests.
+Isolated temporal model excerpt exited 0 and printed PASS temporal_self_test.
+Isolated source SHA-256 bff0581b6fd3529ee50635d556c12671d916729272a04e6baf420d0dd165a9de.
+No Stage 4 candidate HTTP run occurred before freeze.

@@ -4,6 +4,8 @@
 
 Exposure tracks deployed software, matches it to advisories, and schedules eligible fixes. PARALLAX is the five-seat BAND Desktop factory that built and reviewed the service.
 
+The [development continuation](docs/evidence/continuation/README.md) covers the Stage 2 Verifier repair and the later BAND work for Stages 3 and 4. Its evidence and media supplement the archived Stage 1 submission on [`main`](https://github.com/Kiruthiga0315/parallax-dark-factory/tree/main).
+
 ## Verify the result
 
 Install Git and Python 3.11 or newer. Full verification also requires a running Docker engine. Run these commands from the result repository.
