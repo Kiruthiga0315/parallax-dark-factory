@@ -1,6 +1,6 @@
 # Exposure continuation
 
-The verified contest package on `main` captures the original autonomous Stage 1 run. This draft records subsequent development from the preserved Stage 2 commit, including the corrected independent acceptance check and the separate BAND continuation. [Foreman's final continuation report](../../../reports/final.md)
+The [scored-stage-1 release](https://github.com/Kiruthiga0315/parallax-dark-factory/tree/scored-stage-1) captures the original autonomous Stage 1 run. [PR #1](https://github.com/Kiruthiga0315/parallax-dark-factory/pull/1) merged the subsequent development from the preserved Stage 2 commit, including the corrected independent acceptance check and the separate BAND continuation. [Foreman's final continuation report](../../../reports/final.md)
 
 ## Stage 2 verification
 
@@ -14,16 +14,16 @@ The continuation demo starts with the original Stage 1 submission video. It then
 
 [Continuation presentation](../../media/continuation-presentation.pdf)
 
-## Reproduce the draft
+## Reproduce the development snapshots
 
-Clone `review/stage-2-candidate` and set up the pinned kickoff and Python environment from the [release README](../../../README.md#verify-the-result). The organizer harness runs its shipped cumulative checks against the Stage 4 service when invoked from the kickoff checkout.
+Clone the public result repository and check out merged PR #1 at `ba43dc75add96aab25d0d72e906f3e4dcf73ea13`. Set up the pinned kickoff and Python environment from the [release README](../../../README.md#verify-the-result). From the kickoff checkout, the organizer harness runs its cumulative shipped checks against the Stage 4 service.
 
 ```sh
 /absolute/path/to/parallax-verify-env/bin/python -m harness run --track exposure \
   --repo /absolute/path/to/draft --stage 4 --mode isolated
 ```
 
-To test each stage snapshot as a separate implementation, replace `--stage 4` with `--all`. A fresh GitHub clone at `9289528f87feec7500f2434575b9b1fd3a8511af` claimed each of Stages 1–4 on its respective snapshot and reproduced the packaged media byte-for-byte. The published product trees match that tested revision. The original contest-room manifest in the release README applies to `main`.
+To test each stage snapshot as a separate implementation, replace `--stage 4` with `--all`. A fresh GitHub clone at `9289528f87feec7500f2434575b9b1fd3a8511af` claimed each of Stages 1–4 on its respective snapshot and reproduced the packaged media byte-for-byte. The published product trees match that tested revision. The [final fresh-clone audit](../../fresh-clone-audit.md) also reran all four snapshots using the current organizer harness. The scored-room manifest applies to the `scored-stage-1` release.
 
 ## Stage 3 closure
 
