@@ -10,21 +10,22 @@ All six groups passed against `19951d259bb0c879d5e63319d4e837f09150d1c3` in the 
 
 ## Development media
 
-The continuation demo starts with the original Stage 1 submission video, then shows the unchanged Stage 2 dashboard on synthetic data and the real continuation dispatch. The two runs retain separate provenance. [Continuation demo](../../media/continuation-demo.mp4)
+The continuation demo starts with the original Stage 1 submission video. It then shows the Stage 2 dashboard on synthetic data, the actual continuation dispatch and Stage 3 handoff in BAND, and Stage 4's live dashboard and historical API responses in an isolated container. The API response view formats the actual JSON and labels the request. [Continuation demo](../../media/continuation-demo.mp4)
 
 [Continuation presentation](../../media/continuation-presentation.pdf)
 
 ## Reproduce the draft
 
-Clone the draft branch and use the pinned kickoff and Python setup in the [release README](../../../README.md#verify-the-result). From the kickoff checkout, run:
+Clone `review/stage-2-candidate` and set up the pinned kickoff and Python environment from the [release README](../../../README.md#verify-the-result). The organizer harness runs its shipped cumulative checks against the Stage 4 service when invoked from the kickoff checkout.
 
 ```sh
-python -m harness run --track exposure --repo /absolute/path/to/draft --all --mode isolated
+/absolute/path/to/parallax-verify-env/bin/python -m harness run --track exposure \
+  --repo /absolute/path/to/draft --stage 4 --mode isolated
 ```
 
-The organizer harness reports the results of its shipped checks for each product folder. The original contest-room manifest in the release README applies to `main`.
+To test each stage snapshot as a separate implementation, replace `--stage 4` with `--all`. The original contest-room manifest in the release README applies to `main`.
 
-## Stage 3 candidate
+## Stage 3 closure
 
 The Builder committed Stage 3 at `ac04ea9a062112e541bddcf078df03a1d7126567` after the Verifier froze its spec-derived suite at `81b54c8a69c423339a49f9f5cf04575286b98d97`. The candidate adds version requirements, dependency ancestry, joint upgrades, and historical reads. The original Stage 1 and Stage 2 source trees are identical to the earlier revisions.
 
@@ -37,3 +38,15 @@ The continuation room had operator messages for a scoped broker repair, a switch
 The contested runtime checks were rerun. The official harness claimed Stage 3 with 26 cumulative shipped checks. Verifier ran the original frozen suite using hash-checked, read-only migration exports and accepted all 12 groups. Customer accepted exact migration replay and dashboard journeys at 390, 768, and 1280 pixels. Breaker accepted after the complete group detected all seven seeded behavioral faults. Every verdict names the same Builder commit.
 
 [Official report](stage-3-official.json) · [Foreman check record](../../../reports/isolated-stage-3/ac04ea9a062112e541bddcf078df03a1d7126567.md) · [Verifier verdict](../../../verdicts/ac04ea9a062112e541bddcf078df03a1d7126567-verifier.md) · [Breaker verdict](../../../verdicts/ac04ea9a062112e541bddcf078df03a1d7126567-breaker.md) · [Customer verdict](../../../verdicts/ac04ea9a062112e541bddcf078df03a1d7126567-customer.md)
+
+## Stage 4 temporal exposure tracking
+
+The Builder added advisory amendments and withdrawals, backdated exploitation, late scan handling, and accepted risk in `001c09c59e218c989798b7501fd4289acf34a2e3`. Effective dates and knowledge cutoffs let the service answer what was true on a date and what could be known about it at the time. The first three product trees match the previous accepted revisions.
+
+The official harness claimed Stage 4 in BAND. A separate clean-checkout replay passed all 32 cumulative shipped checks, with 8, 12, 6, and 6 checks for Stages 1 through 4 respectively. The independent Verifier accepted the same product revision in BAND, with 20 groups passing against the suite frozen at `7022f9cb4d32d5a5896ef0be5b96667564da1c74`. Its run included Chromium, real Stage 1–3 migrations, and six bounded differential seeds. The operator supplied the synthetic exports from the three earlier stage products through read-only, hash-checked mounts. The supplement carries the fixture digests. Shipped checks and independent review have separate scope.
+
+[Official replay](stage-4-official.json) · [Foreman check record](../../../reports/isolated-stage-4/001c09c59e218c989798b7501fd4289acf34a2e3.md) · [Frozen suite](../../../verify/freeze-4.txt) · [Verifier verdict](../../../verdicts/001c09c59e218c989798b7501fd4289acf34a2e3-verifier.md) · [Migration input hashes](stage-4-migration-inputs.sha256)
+
+Customer accepted the API journeys, legacy response replay, and dashboard at 390, 768, and 1280 CSS pixels. Breaker accepted after ten seeded functional faults were detected across the independent suites. The shipped organizer samples caught five of the ten, the Builder caught nine, and the frozen Verifier caught all ten. The combined count uses unique fault IDs. Foreman closed Stage 4 after confirming the official pass and all three verdicts on the same commit.
+
+[Customer verdict](../../../verdicts/001c09c59e218c989798b7501fd4289acf34a2e3-customer.md) · [Breaker verdict](../../../verdicts/001c09c59e218c989798b7501fd4289acf34a2e3-breaker.md) · [Stage 4 fault trials](../../../breaker/stage4-final-matrix.txt)
