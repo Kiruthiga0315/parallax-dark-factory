@@ -40,6 +40,6 @@ The Builder authored the accepted `stage-*/` snapshots. Foreman owns planning an
 
 ## Submission media
 
-[Scored demo video](https://github.com/Kiruthiga0315/parallax-dark-factory/blob/scored-stage-1/docs/media/demo.mp4) · [Scored presentation PDF](https://github.com/Kiruthiga0315/parallax-dark-factory/blob/scored-stage-1/docs/media/presentation.pdf) · [Evidence limits](docs/limits.md)
+[Scored demo video](https://github.com/Kiruthiga0315/parallax-dark-factory/blob/scored-stage-1/docs/media/demo.mp4) · [Submission presentation PDF](docs/media/submission-presentation.pdf) · [Archived original deck](https://github.com/Kiruthiga0315/parallax-dark-factory/blob/scored-stage-1/docs/media/presentation.pdf) · [Evidence limits](docs/limits.md)
 
 [Development video](docs/media/continuation-demo.mp4) · [Development presentation](docs/media/continuation-presentation.pdf)
